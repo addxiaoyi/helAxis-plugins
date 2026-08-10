@@ -5,6 +5,7 @@ import {
 	type Disposable,
 	type PluginPendingToolCall,
 } from "@vetta-org/plugin-sdk";
+import vetdIconUrl from "../icon.png";
 import "./style.css";
 import { DESIGN_SYSTEM_CARD_TYPE } from "./cards/design-system-card";
 import { DesignSystemPickerCard } from "./cards/DesignSystemPickerCard";
@@ -24,7 +25,8 @@ import { setPluginCtx } from "./plugin-context";
 import { VetdPreview } from "./preview/VetdPreview";
 import { CANVAS_TAB_ID } from "./tab-ids";
 import { registerDesignTools } from "./tools";
-import { findVetdFiles } from "./vetd/discover";
+import { claimCanvasAutoOpen } from "./vetd/auto-open";
+import { isPureDesignProject, pickVetdFiles } from "./vetd/discover";
 
 function DesignIcon() {
 	return (
@@ -44,6 +46,10 @@ function ScreenshotIcon() {
 			<path d="M8.5 6l1.3-2h4.4l1.3 2" strokeLinejoin="round" />
 		</svg>
 	);
+}
+
+function VetdFileIcon() {
+	return <img src={vetdIconUrl} alt="" className="h-3.5 w-3.5 object-contain" draggable={false} />;
 }
 
 /**
@@ -77,13 +83,27 @@ export default definePlugin({
 		/** 最近一次 conversation-changed 的 cwd，用于丢弃过期的探测结果。 */
 		let latestCwd: string | null = null;
 
-		/** cwd 里有 .vetd 才把画布 Tab 上栏。切回工作模式时也要重跑一次。 */
+		/**
+		 * cwd 里有 .vetd 才把画布 Tab 上栏。切回工作模式时也要重跑一次。
+		 *
+		 * 纯设计项目（除设计稿和 README 之类外没有别的文件）额外自动展开画布：
+		 * 这种目录打开就是为了看设计，先给面板。混合项目不抢，且每个项目只自动
+		 * 打开一次，用户关掉之后不再反复弹。
+		 */
 		const revealTabForCwd = (cwd: string | null): void => {
 			if (!cwd || !isWorkMode()) return;
-			void findVetdFiles(ctx.fs, cwd).then((found) => {
-				if (latestCwd !== cwd || !isWorkMode()) return;
-				ctx.ui.setActivityTabVisible(CANVAS_TAB_ID, found.length > 0);
-			});
+			void ctx.fs
+				.listFilesRecursive(cwd)
+				.catch(() => [])
+				.then(async (files) => {
+					if (latestCwd !== cwd || !isWorkMode()) return;
+					const found = pickVetdFiles(files);
+					ctx.ui.setActivityTabVisible(CANVAS_TAB_ID, found.length > 0);
+					if (found.length === 0 || !isPureDesignProject(files)) return;
+					if (!(await claimCanvasAutoOpen(ctx.storage, cwd))) return;
+					if (latestCwd !== cwd || !isWorkMode()) return;
+					ctx.ui.openActivityTab(CANVAS_TAB_ID, { width: "max" });
+				});
 		};
 
 		const syncWorkModeSlots = (mode: AgentMode): void => {
@@ -157,6 +177,12 @@ export default definePlugin({
 
 		// 跨模式唯一保留的能力：编程模式里也可能点开一份 .vetd 看看。
 		ctx.ui.registerFilePreview({ extensions: ["vetd"], component: VetdPreview });
+		ctx.fileExplorer.registerDecorationProvider({
+			id: "vetd-file-icon",
+			priority: 100,
+			when: { resourceType: "file", extensions: ["vetd"] },
+			provideDecoration: () => ({ icon: <VetdFileIcon /> }),
+		});
 
 		registerDesignTools(ctx);
 	},
