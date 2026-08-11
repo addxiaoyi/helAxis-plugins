@@ -10,6 +10,10 @@
 
 修改子目录文件前仍需继续读取更具体的同级或下级说明文件（如存在）。
 
+## 相关文档
+
+- [Module Federation 共享依赖约定](./docs/module-federation.md)：说明 `vettaPluginFederation` 的宿主共享依赖、构建期本地依赖要求、顶层求值限制和验证方式。
+
 ## 租户化打包（tenants.json）
 
 系统插件按业务租户动态构建/打包。`tenants.json` 定义每个租户要包含的
@@ -57,7 +61,7 @@ VETTA_TENANT=tenantb bun run build
 | 仓库内依赖管理 | 根 workspace 和根 `bun.lock` | 当前仓库示例同样属于根 workspace |
 | Vetta 开发包依赖 | 可使用 `workspace:*` 或与本地包匹配的 semver | 仓库内同左；移出仓库后必须使用已发布版本 |
 | 安装方式 | 随 Desktop 发布，不需要用户安装 | 构建 zip 后由用户安装 |
-| 开发加载 | 构建 zip 后解压到 Desktop `.artifacts/system-plugins` | 从 `~/.vetta/plugins` 读取已安装版本 |
+| 开发加载 | 构建 zip 后解压到 Desktop `.artifacts/system-plugins`；`bun dev` 默认叠加当前租户全部 preset 的内存 dev 链接 | 从 `~/.vetta/plugins` 读取已安装版本；显式 dev 链接可覆盖 |
 | App 打包 | 从 `release/<id>-<version>.zip` 解压到 `Resources/system-plugins` | 不随 App 打包 |
 | 插件制品 | `@vetta-org/plugin-vite` 在构建后生成 zip | `@vetta-org/plugin-vite` 在构建后生成安装 zip |
 | 权限 | manifest 中声明的权限自动授予，不可撤销 | 安装后由用户授权 |
@@ -163,6 +167,10 @@ Preset 和 external 插件直接纳入根 `package.json` 定义的 workspace。�
 - 权限列表和 API 说明见 `docs/plugin/`（开发手册：清单 `manifest.md`、权限 `permissions.md`、各扩展点 `ui-slots.md` / `message-cards.md` / `conversation-and-agent.md`）。
 
 ### Vite 配置
+
+Module Federation 的共享依赖约定和常见构建警告见
+[docs/module-federation.md](./docs/module-federation.md)。新增或修改插件的
+`vite.config.ts`、共享依赖或 `package.json` 时，必须同步检查该文档中的依赖和验证清单。
 
 ```ts
 import { vettaPluginFederation } from "@vetta-org/plugin-vite";
