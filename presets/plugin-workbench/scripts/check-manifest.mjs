@@ -70,20 +70,14 @@ async function main() {
 	if (!/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(validated.version)) {
 		warnings.push("version is valid for the host, but semantic versioning is recommended for publishing");
 	}
-	if (validated.runtime !== "module-federation") {
-		warnings.push("runtime should be module-federation for new plugins");
-	}
 	if (validated.runtime === "module-federation" && raw.entry !== "dist/mf-manifest.json") {
 		warnings.push('entry is usually "dist/mf-manifest.json"');
 	}
 	if (!Array.isArray(raw.permissions)) warnings.push("permissions should be an array");
 
 	if (raw.agent_mode !== undefined) {
-		const modes = Array.isArray(raw.agent_mode) ? raw.agent_mode : [raw.agent_mode];
-		const invalid = modes.filter((mode) => mode !== "work" && mode !== "coding");
-		if (invalid.length > 0) {
-			warnings.push(`agent_mode has unknown values: ${invalid.join(", ")} (known: work, coding)`);
-		}
+		// 字段已整体废弃（ADR-0071）：值对错都无意义，只提示删除。
+		warnings.push("agent_mode is deprecated (ADR-0071): it has no runtime effect and should be removed");
 	}
 
 	try {
