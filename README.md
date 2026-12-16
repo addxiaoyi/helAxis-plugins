@@ -1,2 +1,25 @@
-# helAxis-plugins
-First-party and independently maintained plugins for helAxis
+# helAxis Plugins
+
+helAxis 自有插件与扩展的私有源码仓库。
+
+## 建议结构
+
+```text
+plugins/
+  <plugin-id>/
+    plugin.json
+    package.json
+    src/
+    README.md
+    LICENSE
+```
+
+每个插件单独记录版本、构建方式、运行时依赖、来源与许可。仓库级目录用于清单、兼容性说明和统一构建工具。
+
+## 迁入要求
+
+只迁入原创或已获明确再分发授权的内容。对上游插件及资源逐项核实作者、贡献许可、第三方依赖、许可证和 NOTICE；保留必要的版权与来源说明。改名、重写或改为私有仓库本身不会转移原作者著作权。
+
+## 当前状态
+
+仓库已建立，插件源码尚未迁入。迁移前应完成逐项许可与来源审查。
