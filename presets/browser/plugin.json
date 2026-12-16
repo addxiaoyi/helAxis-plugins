@@ -15,8 +15,7 @@
 		"ui.slot.workspace-view",
 		"agent.skills.control",
 		"browser.read",
-		"browser.runtime.manage",
-		"shell.openExternal"
+		"browser.runtime.manage"
 	],
 	"browser": {
 		"allowedHosts": ["*"]
@@ -24,6 +23,5 @@
 	"agent": {
 		"skillPaths": ["agent/skills/browser-use"]
 	},
-	"description": "%plugin.description%",
-	"author": "Vetta"
+	"description": "%plugin.description%"
 }

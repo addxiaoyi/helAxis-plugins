@@ -1,0 +1,27 @@
+{
+	"name": "@helaxis/plugin-cli-proxy-api",
+	"version": "1.11.1",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "bun run prepare:runtime && vite build",
+		"prepare:runtime": "node scripts/prepare-runtime.mjs",
+		"prepare:runtime:all": "node scripts/prepare-runtime.mjs --all",
+		"check": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@tailwindcss/vite": "^4.1.12",
+		"@types/react": "^19.1.1",
+		"@types/react-dom": "^19.1.1",
+		"@vetta-org/plugin-sdk": "workspace:*",
+		"@vetta-org/plugin-vite": "workspace:*",
+		"react": "19.1.1",
+		"react-dom": "19.1.1",
+		"tailwindcss": "^4.1.12",
+		"typescript": "^5.9.2",
+		"vite": "^7.1.7"
+	},
+	"dependencies": {
+		"zod": "^4.6.5"
+	}
+}

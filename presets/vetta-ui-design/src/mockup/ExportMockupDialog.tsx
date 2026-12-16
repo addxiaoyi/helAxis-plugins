@@ -17,7 +17,7 @@ import { fitViewport, inverseScale, useViewport, type ViewportController } from 
 import { getPluginCtx, notify } from "../plugin-context";
 import { attachFrame, detachFrame, railFrames, swapFrames } from "./attach";
 import { bytesToBase64, dataUrlBase64Payload, dataUrlToBytes } from "./binary";
-import { VETTA_LOGO_DATA_URL } from "./brand-logo";
+import brandLogoUrl from "./brand-logo.svg?inline";
 import { FrameRail, type RailFrame } from "./FrameRail";
 import { layoutMockup } from "./layout";
 import { loadImage } from "./load-image";
@@ -175,7 +175,7 @@ export function ExportMockupDialog() {
 
 	useEffect(() => {
 		let cancelled = false;
-		void loadImage(VETTA_LOGO_DATA_URL).then((image) => {
+		void loadImage(brandLogoUrl).then((image) => {
 			if (!cancelled) setLogo(image);
 		});
 		return () => {
@@ -468,7 +468,7 @@ export function ExportMockupDialog() {
 		return renderMockupToCanvas(fresh, current, logo, slotsPerPage);
 	};
 
-	/** 逐页合成。Vetta 标识只出现在第一页，多页时不该每页重复一次。 */
+	/** 逐页合成。品牌标识只出现在第一页，多页时不该每页重复一次。 */
 	const composeAllPages = async (current: MockupOptions): Promise<HTMLCanvasElement[]> => {
 		const rendered: HTMLCanvasElement[] = [];
 		for (const [index, pageShots] of pages.entries()) {

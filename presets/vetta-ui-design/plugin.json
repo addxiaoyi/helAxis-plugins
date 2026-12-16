@@ -13,6 +13,10 @@
 	"styles": [
 		"dist/style.css"
 	],
+	"resources": [
+		"catalog/LICENSE-VoltAgent",
+		"catalog/THIRD-PARTY-NOTICES.md"
+	],
 	"permissions": [
 		"ui.slot.global",
 		"ui.slot.workspace-view",
@@ -83,6 +87,5 @@
 			}
 		]
 	},
-	"description": "%plugin.description%",
-	"author": "Vetta"
+	"description": "%plugin.description%"
 }

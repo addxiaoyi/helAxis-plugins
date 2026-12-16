@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duolingo — component reference</title>
+<style>
+	/* Mirrors theme.css. Plain custom properties so this file opens standalone. */
+	:root {
+		--color-primary: #58cc02;
+		--color-primary-foreground: #ffffff;
+		--color-surface: #ffffff;
+		--color-surface-foreground: #4b4b4b;
+		--color-surface-raised: #f7f7f7;
+		--color-muted: #777777;
+		--color-accent: #1cb0f6;
+		--color-danger: #ff4b4b;
+		--color-border: #e5e5e5;
+
+		--radius-sm: 8px;
+		--radius-md: 12px;
+		--radius-lg: 16px;
+		--radius-xl: 20px;
+		--radius-2xl: 28px;
+
+		--shadow-sm: 0 2px 0 rgb(0 0 0 / 0.12);
+		--shadow-md: 0 4px 0 rgb(0 0 0 / 0.15);
+		--shadow-lg: 0 8px 24px rgb(0 0 0 / 0.15);
+
+		/* The darker edges that make the 3D press work. */
+		--green-edge: #46a302;
+		--blue-edge: #1899d6;
+		--red-edge: #ea2b2b;
+		--gray-edge: #b7b7b7;
+
+		--sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Nunito, Roboto, "Helvetica Neue", Arial, sans-serif;
+	}
+
+	*, *::before, *::after { box-sizing: border-box; }
+	body {
+		margin: 0;
+		background: var(--color-surface);
+		color: var(--color-surface-foreground);
+		font-family: var(--sans);
+		font-size: 16px;
+		font-weight: 500;
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
+	}
+	/* Everything is slightly bolder than feels reasonable. That's the voice. */
+	h1, h2, h3 { margin: 0; font-weight: 800; line-height: 1.2; }
+	p { margin: 0; }
+	::selection { background: rgb(88 204 2 / 0.3); }
+	.spacer { flex: 1; }
+	.muted { color: var(--color-muted); }
+
+	.wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+	@media (min-width: 768px) { .wrap { padding: 0 24px; } }
+
+	/* ── Top bar: chunky counters, 2px borders ────────────────────── */
+	.topbar { border-bottom: 2px solid var(--color-border); }
+	.topbar-inner { display: flex; align-items: center; gap: 14px; padding: 14px 0; }
+	.brand { display: flex; align-items: center; gap: 10px; color: var(--color-primary); font-weight: 800; font-size: 21px; }
+	.brand .owl { width: 30px; height: 30px; border-radius: 50% 50% 46% 46%; background: var(--color-primary); }
+	.counter { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 16px; }
+	.counter.fire { color: #ff9600; }
+	.counter.gem { color: var(--color-accent); }
+	.counter.heart { color: var(--color-danger); }
+
+	/* ── Play column + stats rail ─────────────────────────────────── */
+	.play { display: grid; grid-template-columns: 1fr; gap: 24px; padding: 24px 0 40px; }
+	@media (min-width: 900px) { .play { grid-template-columns: 1fr 320px; gap: 32px; } }
+
+	.unit {
+		background: var(--color-primary); color: #fff;
+		border-radius: var(--radius-lg);
+		box-shadow: 0 4px 0 var(--green-edge);
+		padding: 18px 22px; display: flex; align-items: center; gap: 16px;
+	}
+	.unit .k { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9; }
+	.unit h2 { font-size: 22px; margin-top: 2px; }
+	.unit .guide { margin-left: auto; }
+
+	/* Lesson path: big circular nodes you cannot possibly mis-tap. */
+	.path { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 34px 0; }
+	.node {
+		width: 74px; height: 74px; border-radius: 50%;
+		display: grid; place-items: center; font-size: 26px; color: #fff;
+		background: var(--color-primary); box-shadow: 0 6px 0 var(--green-edge);
+		position: relative;
+	}
+	.node.locked { background: var(--color-surface-raised); box-shadow: 0 6px 0 var(--color-border); color: #afafaf; }
+	.node.active { background: var(--color-primary); box-shadow: 0 6px 0 var(--green-edge), 0 0 0 8px rgb(88 204 2 / 0.2); }
+	.node.chest { background: #ffc800; box-shadow: 0 6px 0 #e5a600; }
+	.node .start {
+		position: absolute; top: -34px; left: 50%; transform: translateX(-50%);
+		background: var(--color-surface-raised); color: var(--color-primary);
+		border: 2px solid var(--color-border); border-radius: var(--radius-sm);
+		padding: 3px 12px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+		white-space: nowrap;
+	}
+	.node.off-l { transform: translateX(-64px); }
+	.node.off-r { transform: translateX(64px); }
+	.node.off-l2 { transform: translateX(-38px); }
+
+	/* Exercise card: the thing the whole system is built to hold. */
+	.exercise { border: 2px solid var(--color-border); border-radius: var(--radius-lg); padding: 20px; }
+	.exercise h3 { font-size: 20px; }
+	.choices { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+	@media (min-width: 560px) { .choices { grid-template-columns: repeat(2, 1fr); } }
+	.choice {
+		border: 2px solid var(--color-border); border-bottom-width: 4px;
+		border-radius: var(--radius-md); padding: 14px 16px;
+		font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 12px;
+	}
+	.choice .n { width: 22px; height: 22px; border: 2px solid var(--color-border); border-radius: var(--radius-sm); display: grid; place-items: center; font-size: 12px; color: var(--color-muted); }
+	.choice.is-selected { border-color: var(--color-accent); background: rgb(28 176 246 / 0.12); color: #1899d6; }
+	.choice.is-selected .n { border-color: var(--color-accent); color: #1899d6; }
+	.choice.is-correct { border-color: var(--color-primary); background: rgb(88 204 2 / 0.14); color: #58a700; }
+	.choice.is-wrong { border-color: var(--color-danger); background: rgb(255 75 75 / 0.12); color: #ea2b2b; }
+
+	/* Fat progress bar. */
+	.bar { height: 16px; border-radius: 9999px; background: var(--color-border); overflow: hidden; }
+	.bar .fill { display: block; height: 100%; border-radius: 9999px; background: var(--color-primary); width: 64%; position: relative; }
+	.bar .fill::after { content: ""; position: absolute; left: 8px; right: 8px; top: 3px; height: 4px; border-radius: 9999px; background: rgb(255 255 255 / 0.3); }
+
+	/* Stats rail */
+	.rail { display: flex; flex-direction: column; gap: 16px; }
+	.railcard { border: 2px solid var(--color-border); border-radius: var(--radius-lg); padding: 16px 18px; }
+	.railcard h3 { font-size: 16px; margin-bottom: 10px; }
+	.rr { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 15px; font-weight: 700; }
+	.rr .ic { width: 30px; height: 30px; border-radius: var(--radius-sm); display: grid; place-items: center; font-size: 15px; }
+	.tint-green { background: rgb(88 204 2 / 0.15); }
+	.tint-blue { background: rgb(28 176 246 / 0.15); }
+	.tint-red { background: rgb(255 75 75 / 0.15); }
+	.tint-gold { background: rgb(255 200 0 / 0.2); }
+
+	/* ── Buttons: the 3D press ────────────────────────────────────── */
+	.btn {
+		font: inherit; font-size: 15px; font-weight: 800;
+		text-transform: uppercase; letter-spacing: 0.06em;
+		height: 50px; padding: 0 24px;
+		border: 0; border-radius: var(--radius-md);
+		background: var(--color-primary); color: var(--color-primary-foreground);
+		box-shadow: 0 4px 0 var(--green-edge);
+		cursor: pointer;
+		transition: transform 60ms ease, box-shadow 60ms ease, filter 120ms ease;
+	}
+	.btn:hover { filter: brightness(1.06); }
+	/* Press: the shadow disappears and the button drops into it. */
+	.btn:active { transform: translateY(4px); box-shadow: none; }
+	.btn:focus-visible { outline: none; box-shadow: 0 4px 0 var(--green-edge), 0 0 0 4px rgb(88 204 2 / 0.35); }
+	.btn-blue { background: var(--color-accent); box-shadow: 0 4px 0 var(--blue-edge); }
+	.btn-blue:active { box-shadow: none; }
+	.btn-danger { background: var(--color-danger); box-shadow: 0 4px 0 var(--red-edge); }
+	.btn-danger:active { box-shadow: none; }
+	.btn-secondary {
+		background: var(--color-surface); color: var(--color-muted);
+		border: 2px solid var(--color-border); box-shadow: 0 4px 0 var(--color-border);
+	}
+	.btn-secondary:active { box-shadow: none; }
+	.btn[disabled] { cursor: not-allowed; background: var(--color-border); color: #afafaf; box-shadow: 0 4px 0 var(--gray-edge); transform: none; }
+	.btn-lg { height: 58px; font-size: 17px; padding: 0 34px; }
+	.row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+	.input {
+		font: inherit; font-size: 16px; font-weight: 500; width: 100%; max-width: 340px; height: 50px; padding: 0 16px;
+		border: 2px solid var(--color-border); border-radius: var(--radius-md);
+		background: var(--color-surface); color: var(--color-surface-foreground);
+	}
+	.input::placeholder { color: #afafaf; }
+	.input:focus { outline: none; border-color: var(--color-accent); }
+
+	/* ── Reference sections ───────────────────────────────────────── */
+	.section { padding: 40px 0; border-top: 2px solid var(--color-border); }
+	.section-label { font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 8px; }
+	.section h2 { font-size: 26px; }
+	@media (min-width: 768px) { .section h2 { font-size: 32px; } }
+	.lede { color: var(--color-muted); margin-top: 12px; max-width: 60ch; }
+	.note { margin-top: 18px; font-size: 14px; color: var(--color-muted); }
+
+	.swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
+	@media (min-width: 700px) { .swatches { grid-template-columns: repeat(4, 1fr); } }
+	.sw .fill2 { height: 68px; border-radius: var(--radius-lg); }
+	.sw b { display: block; font-size: 14px; font-weight: 800; margin-top: 10px; }
+	.sw span { font-size: 13px; color: var(--color-muted); }
+
+	/* ── Mobile ───────────────────────────────────────────────────── */
+	.mobile { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 26px; align-items: start; }
+	@media (min-width: 860px) { .mobile { grid-template-columns: 286px 1fr; gap: 44px; } }
+	.phone {
+		width: 286px; max-width: 100%; margin: 0 auto;
+		border: 2px solid var(--color-border); border-radius: 30px;
+		overflow: hidden; background: var(--color-surface); box-shadow: var(--shadow-lg);
+	}
+	.phone-status { display: flex; justify-content: space-between; padding: 12px 18px 4px; font-size: 10px; color: var(--color-muted); font-weight: 700; }
+	.phone-top { display: flex; align-items: center; gap: 10px; padding: 4px 16px 12px; border-bottom: 2px solid var(--color-border); font-size: 13px; }
+	.phone-top .counter { font-size: 13px; }
+	.phone-body { padding: 14px 16px 10px; }
+	.m-unit { background: var(--color-primary); color: #fff; border-radius: var(--radius-md); box-shadow: 0 4px 0 var(--green-edge); padding: 10px 14px; }
+	.m-unit .k { font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
+	.m-unit b { font-size: 15px; }
+	.m-path { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 18px 0 6px; }
+	.m-path .node { width: 56px; height: 56px; font-size: 20px; box-shadow: 0 5px 0 var(--green-edge); }
+	.m-path .node.locked { box-shadow: 0 5px 0 var(--color-border); }
+	.m-path .node.chest { box-shadow: 0 5px 0 #e5a600; }
+	.m-path .node .start { font-size: 10px; padding: 2px 9px; top: -28px; }
+	.m-tabs { display: flex; border-top: 2px solid var(--color-border); }
+	.m-tabs div { flex: 1; text-align: center; font-size: 10px; font-weight: 800; color: var(--color-muted); padding: 9px 0 14px; text-transform: uppercase; letter-spacing: 0.04em; }
+	.m-tabs .is-active { color: var(--color-primary); }
+	.m-tabs .g { display: block; width: 20px; height: 20px; border: 2.5px solid currentColor; border-radius: 6px; margin: 0 auto 4px; }
+
+	.rules { margin: 0; padding: 0; list-style: none; }
+	.rules li { padding: 14px 0; border-bottom: 2px solid var(--color-border); font-size: 15px; color: var(--color-muted); }
+	.rules b { display: block; color: var(--color-surface-foreground); font-size: 16px; font-weight: 800; margin-bottom: 2px; }
+
+	/* ── Off-style ────────────────────────────────────────────────── */
+	.compare { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
+	@media (min-width: 700px) { .compare { grid-template-columns: repeat(2, 1fr); } }
+	.cmp-off { padding: 22px; border-radius: 6px; background: #fff; border: 1px solid #e8e8e8; box-shadow: 0 2px 10px rgb(0 0 0 / 0.06); font-size: 15px; font-weight: 400; color: #8a8a8a; }
+	.cmp-off small { display: block; font-size: 13px; margin-top: 8px; line-height: 1.6; }
+	.cmp-on { padding: 22px; border-radius: var(--radius-lg); background: #fff; border: 2px solid var(--color-border); box-shadow: 0 4px 0 var(--color-border); font-size: 16px; font-weight: 800; }
+	.cmp-on small { display: block; font-weight: 500; font-size: 13px; color: var(--color-muted); margin-top: 8px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- COVER — the lesson path. Big shapes, vivid green, and buttons that sit on
+     a hard bottom edge so they can physically press down. -->
+<div class="topbar">
+	<div class="wrap topbar-inner">
+		<span class="brand"><span class="owl"></span>vetta</span>
+		<span class="spacer"></span>
+		<span class="counter fire">🔥 12</span>
+		<span class="counter gem">💎 480</span>
+		<span class="counter heart">❤ 5</span>
+	</div>
+</div>
+
+<div class="wrap play">
+	<main>
+		<div class="unit">
+			<div>
+				<div class="k">Section 2 · Unit 4</div>
+				<h2>Order in a café</h2>
+			</div>
+			<button class="btn btn-secondary guide" style="height:42px;color:#fff;border-color:rgb(255 255 255 / 0.5);box-shadow:0 4px 0 var(--green-edge);background:transparent">Guide</button>
+		</div>
+
+		<div class="path">
+			<div class="node">★</div>
+			<div class="node off-l">★</div>
+			<div class="node off-l2 active"><span class="start">Start</span>▶</div>
+			<div class="node off-r chest">🎁</div>
+			<div class="node off-r locked">★</div>
+			<div class="node locked">🏆</div>
+		</div>
+
+		<div class="exercise">
+			<h3>Which one means "the coffee"?</h3>
+			<div class="choices">
+				<div class="choice is-correct"><span class="n">1</span>el café</div>
+				<div class="choice is-selected"><span class="n">2</span>la leche</div>
+				<div class="choice"><span class="n">3</span>el agua</div>
+				<div class="choice is-wrong"><span class="n">4</span>la mesa</div>
+			</div>
+			<div class="row" style="margin-top:20px">
+				<button class="btn btn-secondary">Skip</button>
+				<span class="spacer"></span>
+				<button class="btn">Check</button>
+			</div>
+		</div>
+	</main>
+
+	<aside class="rail">
+		<div class="railcard">
+			<h3>Daily quests</h3>
+			<div class="rr"><span class="ic tint-gold">⚡</span>Earn 30 XP<span class="spacer"></span><span class="muted">20/30</span></div>
+			<div class="bar" style="height:12px"><span class="fill" style="width:66%"></span></div>
+			<div class="rr" style="margin-top:8px"><span class="ic tint-green">✓</span>Get 5 in a row<span class="spacer"></span><span class="muted">3/5</span></div>
+			<div class="bar" style="height:12px"><span class="fill" style="width:60%"></span></div>
+		</div>
+		<div class="railcard">
+			<h3>Your stats</h3>
+			<div class="rr"><span class="ic tint-red">🔥</span>12 day streak</div>
+			<div class="rr"><span class="ic tint-blue">💎</span>480 gems</div>
+			<div class="rr"><span class="ic tint-green">⚡</span>1,240 total XP</div>
+		</div>
+		<div class="railcard" style="border-color: var(--color-accent); background: rgb(28 176 246 / 0.08);">
+			<h3 style="color:#1899d6">Unlock leaderboards!</h3>
+			<p class="muted" style="font-size:14px;margin-bottom:12px">Complete 4 more lessons to start competing.</p>
+			<button class="btn btn-blue" style="width:100%">Keep going</button>
+		</div>
+	</aside>
+</div>
+
+<div class="wrap">
+
+	<!-- 01 -->
+	<section class="section">
+		<p class="section-label">01 — The press</p>
+		<h2>Every button sits on a hard edge</h2>
+		<p class="lede">The bottom edge is a zero-blur drop in a darker shade of the button's own color.
+			Pressing removes the shadow and translates the button down by exactly that amount, so it lands
+			flush with the surface. That single interaction carries the whole personality.</p>
+		<div class="row" style="margin-top: 22px;">
+			<button class="btn">Continue</button>
+			<button class="btn btn-blue">Practice</button>
+			<button class="btn btn-secondary">Skip</button>
+			<button class="btn btn-danger">Quit lesson</button>
+			<button class="btn" disabled>Check</button>
+		</div>
+		<div class="row" style="margin-top: 18px;">
+			<button class="btn btn-lg">Start my streak</button>
+			<input class="input" placeholder="Type the answer">
+		</div>
+		<p class="note">Borders are 2px and friendly, never hairlines. Answer choices carry a 4px bottom border for the same reason — they are pressable objects, not list rows.</p>
+	</section>
+
+	<!-- 02 -->
+	<section class="section">
+		<p class="section-label">02 — Color</p>
+		<h2>Vivid green, always</h2>
+		<p class="lede">Feather green means progress, correctness and go. Sky blue is the secondary
+			voice, soft red is a lost heart, gold is a reward. Every one of them stays bright — darkening
+			green into a "corporate" shade is the fastest way out of this system.</p>
+		<div class="swatches">
+			<div class="sw"><div class="fill2" style="background: var(--color-primary); box-shadow: 0 5px 0 var(--green-edge)"></div><b>primary</b><span>#58cc02 · go, correct</span></div>
+			<div class="sw"><div class="fill2" style="background: var(--color-accent); box-shadow: 0 5px 0 var(--blue-edge)"></div><b>accent</b><span>#1cb0f6 · secondary</span></div>
+			<div class="sw"><div class="fill2" style="background: var(--color-danger); box-shadow: 0 5px 0 var(--red-edge)"></div><b>danger</b><span>#ff4b4b · hearts</span></div>
+			<div class="sw"><div class="fill2" style="background: var(--color-surface-raised); box-shadow: 0 5px 0 var(--color-border)"></div><b>raised</b><span>#f7f7f7 · locked</span></div>
+		</div>
+		<div class="bar" style="margin-top:24px;max-width:460px"><span class="fill"></span></div>
+		<p class="note">Progress bars are 16px tall with a full radius and a lighter inner highlight. A thin 4px progress line would look like a different product entirely.</p>
+	</section>
+
+	<!-- 03 MOBILE -->
+	<section class="section">
+		<p class="section-label">03 — Mobile</p>
+		<h2>The phone is the real device</h2>
+		<p class="lede">This layout starts on a phone: one lesson path, one big button, nothing small
+			enough to mis-tap. On desktop it simply gains a stats rail — everything else is identical.</p>
+		<div class="mobile">
+			<div class="phone">
+				<div class="phone-status"><span>9:41</span><span>LTE ▮</span></div>
+				<div class="phone-top">
+					<span class="brand" style="font-size:15px"><span class="owl" style="width:22px;height:22px"></span></span>
+					<span class="spacer"></span>
+					<span class="counter fire">🔥 12</span><span class="counter gem">💎 480</span><span class="counter heart">❤ 5</span>
+				</div>
+				<div class="phone-body">
+					<div class="m-unit"><div class="k">Section 2 · Unit 4</div><b>Order in a café</b></div>
+					<div class="m-path">
+						<div class="node active"><span class="start">Start</span>▶</div>
+						<div class="node off-l">★</div>
+						<div class="node off-r chest">🎁</div>
+						<div class="node locked">★</div>
+					</div>
+				</div>
+				<div class="m-tabs">
+					<div class="is-active"><span class="g"></span>Learn</div>
+					<div><span class="g"></span>Practice</div>
+					<div><span class="g"></span>Quests</div>
+					<div><span class="g"></span>Profile</div>
+				</div>
+			</div>
+			<ul class="rules">
+				<li><b>The stats rail</b>Below 900px it moves into the bottom tab bar and a collapsible quests card above the path. It is supporting information, so it goes first.</li>
+				<li><b>Lesson nodes</b>74px → 56px circles and never smaller. The hard 5–6px bottom edge scales with them, because a node without its edge stops looking pressable.</li>
+				<li><b>The path</b>Nodes keep their alternating left/right offsets, reduced from ±64px to ±38px. That zig-zag is the layout's signature and it survives every width.</li>
+				<li><b>Counters</b>Streak, gems and hearts stay in the top bar at extra-bold. They are the reason people open the app; they are never hidden behind a menu.</li>
+				<li><b>The check button</b>Pins to the bottom of the exercise screen at full width and 58px tall — the largest target on the screen at every breakpoint.</li>
+				<li><b>Answer choices</b>Two columns → one, still 2px bordered with a 4px bottom edge and 14px padding. Nothing compresses into a compact list.</li>
+				<li><b>Borders</b>Stay 2px everywhere. Thinning them for a small screen makes the whole interface look breakable.</li>
+			</ul>
+		</div>
+	</section>
+
+	<!-- 04 DON'T -->
+	<section class="section">
+		<p class="section-label">04 — Off-style, for contrast</p>
+		<h2>What breaks the game</h2>
+		<div class="compare">
+			<div class="cmp-off">Elegant and thin
+				<small>1px hairline border · soft blurred shadow · light gray text at weight 400 · 6px radius. Tasteful, restrained, and completely wrong here.</small></div>
+			<div class="cmp-on">Same content, on-style
+				<small>2px border, hard 4px bottom edge, 16px radius, weight 800. Loud, chunky and impossible to feel intimidated by.</small></div>
+		</div>
+		<p class="note">Also out: gray-on-gray subtlety, small tap targets, dense tables, and green muted into something corporate.</p>
+	</section>
+</div>
+
+</body>
+</html>

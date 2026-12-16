@@ -64,6 +64,14 @@ function parseResources(raw: unknown, repoRootUrl: string): DesignResource[] | n
 			out.push({ path: item.path, ...(role ? { role } : {}), encoding: "text", content, bytes });
 			continue;
 		}
+		if (item.encoding === "base64") {
+			if (typeof item.content !== "string" || item.content.length === 0 || item.content.length > 12_000_000) continue;
+			const mimeType = shortText(item.mimeType);
+			if (!mimeType || !/^image\/[a-z0-9.+-]+$/i.test(mimeType)) continue;
+			seen.add(item.path);
+			out.push({ path: item.path, ...(role ? { role } : {}), encoding: "base64", content: item.content, bytes, mimeType });
+			continue;
+		}
 		if (item.encoding === "binary") {
 			const url = resolveResourceUrl(item.url, repoRootUrl);
 			if (!url) continue;
@@ -110,6 +118,26 @@ function localizedText(value: unknown): { en: string; zh: string } | undefined {
 	return { en, zh };
 }
 
+function attributionFor(raw: Record<string, unknown>): DesignSystem["attribution"] {
+	if (raw.license !== "CC-BY-4.0" || !isRecord(raw.origin)) return undefined;
+	const note = shortText(raw.origin.note);
+	if (!note) return undefined;
+	const sourceUrl = httpsUrl(raw.origin.sourceUrl);
+	if (!sourceUrl) return undefined;
+	const author = shortText(raw.author);
+	return { source: "StyleKit", sourceUrl, author: author ?? undefined, license: "CC-BY-4.0", note };
+}
+
+function httpsUrl(value: unknown): string | null {
+	if (typeof value !== "string") return null;
+	try {
+		const url = new URL(value);
+		return url.protocol === "https:" ? url.toString() : null;
+	} catch {
+		return null;
+	}
+}
+
 /**
  * 规范正文的健全性检查。frontmatter 由 applyDesignSystem 落盘时自己拼，条目自带一份
  * 会写出两段；而正文会进 Agent 上下文，所以它必须是「被参考的数据」，这里顺手挡掉最
@@ -143,11 +171,6 @@ function parseEntry(raw: unknown, repoRootUrl: string): DesignSystem | null {
 	// theme.css 是要原样写进用户项目的样式真源，至少得是个 @theme 块。
 	if (!themeCss.includes("@theme")) return null;
 
-	const origin = isRecord(raw.origin) ? raw.origin : null;
-	const upstream = origin ? shortText(origin.upstream) : null;
-	// 清单里署名有两处写法：条目顶层 `author`（上游生成器带出的）和 `origin.author`（早期条目）。
-	const author = shortText(raw.author) ?? (origin ? shortText(origin.author) : null);
-
 	return {
 		id,
 		name,
@@ -158,8 +181,7 @@ function parseEntry(raw: unknown, repoRootUrl: string): DesignSystem | null {
 		themeCss,
 		designMd,
 		tagline: localizedText(raw.tagline),
-		source: upstream ?? undefined,
-		author: author ?? undefined,
+		attribution: attributionFor(raw),
 		version: shortText(raw.version) ?? undefined,
 		license: shortText(raw.license) ?? undefined,
 	};

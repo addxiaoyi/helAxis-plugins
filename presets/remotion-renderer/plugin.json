@@ -31,6 +31,5 @@
 	"agent": {
 		"skillPaths": ["agent/skills/remotion-video"]
 	},
-	"description": "%plugin.description%",
-	"author": "Vetta"
+	"description": "%plugin.description%"
 }

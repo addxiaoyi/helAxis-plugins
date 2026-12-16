@@ -13,6 +13,5 @@
 	"styles": ["dist/style.css"],
 	"permissions": ["ui.slot.header-action", "agent.command.run"],
 	"commands": ["open"],
-	"description": "%plugin.description%",
-	"author": "Vetta"
+	"description": "%plugin.description%"
 }

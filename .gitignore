@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+*.log
+release/
+resources/runtime/
+service-data/
+playwright-report/
+test-results/

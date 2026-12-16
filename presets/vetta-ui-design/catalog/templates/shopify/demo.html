@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify — component reference</title>
+<style>
+	/* Mirrors theme.css. Plain custom properties so this file opens standalone. */
+	:root {
+		--color-primary: #008060;
+		--color-primary-foreground: #ffffff;
+		--color-surface: #f6f6f7;
+		--color-surface-foreground: #202223;
+		--color-surface-raised: #ffffff;
+		--color-muted: #6d7175;
+		--color-accent: #5c6ac4;
+		--color-danger: #d72c0d;
+		--color-border: #e1e3e5;
+
+		--radius-sm: 4px;
+		--radius-md: 8px;
+		--radius-lg: 8px;
+		--radius-xl: 12px;
+		--radius-2xl: 16px;
+
+		--shadow-sm: 0 1px 0 rgb(22 29 37 / 0.05);
+		--shadow-md: 0 2px 8px rgb(22 29 37 / 0.1);
+		--shadow-lg: 0 8px 24px rgb(22 29 37 / 0.15);
+
+		--sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	}
+
+	*, *::before, *::after { box-sizing: border-box; }
+	body {
+		margin: 0;
+		background: var(--color-surface);
+		color: var(--color-surface-foreground);
+		font-family: var(--sans);
+		font-size: 14px;
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
+	}
+	h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.3; }
+	p { margin: 0; }
+	::selection { background: rgb(0 128 96 / 0.2); }
+	.spacer { flex: 1; }
+
+	/* ── Admin chrome: dark top bar, 240px nav, 998px work area ───── */
+	.topbar { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; background: #1a1c1d; color: #e3e3e3; }
+	.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #fff; }
+	.brand .bag { width: 24px; height: 24px; border-radius: var(--radius-sm); background: var(--color-primary); }
+	.searchbar { flex: 1; max-width: 460px; height: 32px; border-radius: var(--radius-md); background: #303233; border: 1px solid #43464a; color: #9a9c9e; font-size: 13px; display: flex; align-items: center; padding: 0 12px; }
+	.store { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+	.store .init { width: 26px; height: 26px; border-radius: var(--radius-md); background: var(--color-accent); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+
+	.admin { display: grid; grid-template-columns: 1fr; }
+	@media (min-width: 940px) { .admin { grid-template-columns: 240px 1fr; } }
+	.nav { display: none; padding: 12px 8px; }
+	@media (min-width: 940px) { .nav { display: block; } }
+	.n-item { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; border-radius: var(--radius-md); font-size: 14px; color: var(--color-surface-foreground); }
+	.n-item .g { width: 16px; height: 16px; border: 1.5px solid var(--color-muted); border-radius: 3px; flex: none; }
+	.n-item.is-active { background: #ebebeb; font-weight: 600; }
+	.n-item.is-active .g { border-color: var(--color-surface-foreground); background: #dfdfdf; }
+	.n-item .num { margin-left: auto; font-size: 12px; color: var(--color-muted); }
+
+	.work { min-width: 0; padding: 20px 16px 40px; }
+	@media (min-width: 768px) { .work { padding: 24px 24px 56px; } }
+	.work-inner { max-width: 998px; margin: 0 auto; }
+	.page-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+	.page-head h1 { font-size: 20px; }
+	@media (min-width: 768px) { .page-head h1 { font-size: 24px; } }
+
+	/* ── The card: hairline border AND shadow-sm. Both, always. ───── */
+	.card {
+		background: var(--color-surface-raised);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-sm);
+		overflow: hidden;
+	}
+	.card + .card { margin-top: 16px; }
+	.card-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--color-border); }
+	.card-head h2 { font-size: 16px; }
+	.card-body { padding: 16px; }
+
+	/* Banner: tinted card-width strip with icon, title and an action link. */
+	.banner { display: flex; gap: 12px; border-radius: var(--radius-lg); padding: 14px 16px; border: 1px solid; margin-bottom: 16px; }
+	.banner .ico { width: 20px; height: 20px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 700; }
+	.banner b { font-size: 14px; display: block; }
+	.banner p { font-size: 13px; color: var(--color-muted); margin-top: 2px; }
+	.banner a { color: var(--color-accent); font-weight: 500; text-decoration: none; }
+	.banner.info { background: #f2f7fe; border-color: #b3d4fc; }
+	.banner.info .ico { background: var(--color-accent); }
+	.banner.warn { background: #fff5ea; border-color: #ffd79d; }
+	.banner.warn .ico { background: #b98900; }
+
+	/* ── Stats strip ──────────────────────────────────────────────── */
+	.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; }
+	@media (min-width: 720px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+	.stat { padding: 16px; border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+	@media (min-width: 720px) { .stat { border-bottom: 0; } .stat:last-child { border-right: 0; } }
+	.stat .k { font-size: 13px; color: var(--color-muted); }
+	.stat .v { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 4px; }
+	.stat .delta { font-size: 12px; color: var(--color-primary); font-weight: 500; }
+	.stat .delta.down { color: var(--color-danger); }
+
+	/* ── Index table: 44px rows, checkbox column, sortable headers ── */
+	.index { width: 100%; border-collapse: collapse; font-size: 13px; }
+	.index th { text-align: left; font-size: 12px; font-weight: 500; color: var(--color-muted); padding: 10px 12px; background: var(--color-surface-raised); border-bottom: 1px solid var(--color-border); }
+	.index td { padding: 0 12px; height: 44px; border-bottom: 1px solid var(--color-border); }
+	.index tbody tr:hover { background: var(--color-surface); }
+	.index tr:last-child td { border-bottom: 0; }
+	.cb { width: 16px; height: 16px; border: 1.5px solid #8c9196; border-radius: var(--radius-sm); display: inline-block; vertical-align: middle; }
+	.cb.checked { background: var(--color-primary); border-color: var(--color-primary); position: relative; }
+	.cb.checked::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(42deg); }
+	.order-id { font-weight: 600; }
+	.amt { font-variant-numeric: tabular-nums; font-weight: 500; }
+	@media (max-width: 720px) { .hide-sm { display: none; } }
+
+	/* Status badges: soft fill + matching dark text + leading dot. */
+	.badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; padding: 2px 10px; font-size: 12px; font-weight: 500; }
+	.badge .d { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+	.badge.paid { background: rgb(0 128 96 / 0.15); color: #0b5c48; }
+	.badge.info { background: rgb(92 106 196 / 0.15); color: #3c4696; }
+	.badge.due { background: rgb(215 44 13 / 0.13); color: #a02209; }
+	.badge.gray { background: #e4e5e7; color: #5c5f62; }
+
+	/* ── Sections ─────────────────────────────────────────────────── */
+	.section { padding-top: 40px; }
+	.section-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-primary); margin-bottom: 6px; }
+	.section h2 { font-size: 20px; }
+	.lede { color: var(--color-muted); margin-top: 8px; max-width: 66ch; }
+	.note { margin-top: 14px; font-size: 13px; color: var(--color-muted); }
+	.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+	/* ── Buttons ──────────────────────────────────────────────────── */
+	.btn {
+		font: inherit; font-size: 13px; font-weight: 500;
+		height: 36px; padding: 0 14px;
+		border: 1px solid transparent; border-radius: var(--radius-md);
+		background: var(--color-primary); color: var(--color-primary-foreground);
+		box-shadow: var(--shadow-sm); cursor: pointer;
+		transition: background-color 120ms ease;
+	}
+	.btn:hover { background: #006e52; }
+	.btn:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--color-primary); }
+	.btn-secondary { background: var(--color-surface-raised); color: var(--color-surface-foreground); border-color: #babfc3; }
+	.btn-secondary:hover { background: #f6f6f7; }
+	.btn-plain { background: transparent; color: var(--color-accent); box-shadow: none; border-color: transparent; }
+	.btn-plain:hover { background: rgb(92 106 196 / 0.08); }
+	.btn-danger { background: var(--color-danger); }
+	.btn-danger:hover { background: #bc2200; }
+	.btn[disabled] { cursor: not-allowed; background: #f1f1f1; color: #a7a9ab; border-color: #e1e3e5; box-shadow: none; }
+
+	.field { max-width: 360px; }
+	.label { display: block; font-size: 13px; margin-bottom: 4px; }
+	.input {
+		font: inherit; font-size: 14px; width: 100%; height: 36px; padding: 0 12px;
+		border: 1px solid #8c9196; border-radius: var(--radius-sm);
+		background: var(--color-surface-raised); color: var(--color-surface-foreground);
+		box-shadow: inset 0 1px 0 rgb(0 0 0 / 0.05);
+	}
+	.input::placeholder { color: #8c9196; }
+	.input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 2px rgb(0 128 96 / 0.25); }
+
+	.swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 18px; }
+	@media (min-width: 720px) { .swatches { grid-template-columns: repeat(4, 1fr); } }
+	.sw .fill { height: 54px; border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+	.sw b { display: block; font-size: 13px; font-weight: 600; margin-top: 8px; }
+	.sw span { font-size: 12px; color: var(--color-muted); }
+
+	/* ── Mobile ───────────────────────────────────────────────────── */
+	.mobile { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 22px; align-items: start; }
+	@media (min-width: 860px) { .mobile { grid-template-columns: 284px 1fr; gap: 40px; } }
+	.phone {
+		width: 284px; max-width: 100%; margin: 0 auto;
+		border-radius: 24px; overflow: hidden; background: var(--color-surface);
+		box-shadow: var(--shadow-lg); border: 1px solid var(--color-border);
+	}
+	.phone-status { display: flex; justify-content: space-between; padding: 9px 16px 6px; font-size: 10px; color: #b7babc; background: #1a1c1d; }
+	.phone-top { display: flex; align-items: center; gap: 8px; background: #1a1c1d; color: #fff; padding: 0 14px 12px; font-size: 13px; font-weight: 600; }
+	.phone-top .init { width: 22px; height: 22px; border-radius: var(--radius-sm); background: var(--color-accent); display: grid; place-items: center; font-size: 10px; }
+	.phone-body { padding: 12px; }
+	.m-card { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+	.m-card + .m-card { margin-top: 10px; }
+	.m-stat { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 12px; border-bottom: 1px solid var(--color-border); font-size: 12px; }
+	.m-stat:last-child { border-bottom: 0; }
+	.m-stat b { font-size: 16px; font-variant-numeric: tabular-nums; }
+	/* Orders keep the card wrapper, lose the columns. */
+	.m-order { padding: 10px 12px; border-bottom: 1px solid var(--color-border); }
+	.m-order:last-child { border-bottom: 0; }
+	.m-order .l1 { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+	.m-order .l2 { display: flex; justify-content: space-between; align-items: center; margin-top: 5px; font-size: 11px; color: var(--color-muted); }
+	.m-tabs { display: flex; background: #fff; border-top: 1px solid var(--color-border); }
+	.m-tabs div { flex: 1; text-align: center; font-size: 10px; color: var(--color-muted); padding: 8px 0 12px; }
+	.m-tabs .is-active { color: var(--color-surface-foreground); font-weight: 600; }
+	.m-tabs .g { display: block; width: 16px; height: 16px; border: 1.5px solid currentColor; border-radius: 3px; margin: 0 auto 4px; }
+
+	.rules { margin: 0; padding: 0; list-style: none; }
+	.rules li { padding: 12px 0; border-bottom: 1px solid var(--color-border); font-size: 14px; color: var(--color-muted); }
+	.rules b { display: block; color: var(--color-surface-foreground); font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+
+	/* ── Off-style ────────────────────────────────────────────────── */
+	.compare { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
+	@media (min-width: 720px) { .compare { grid-template-columns: repeat(2, 1fr); } }
+	.cmp-off { padding: 20px; border-radius: var(--radius-lg); background: var(--color-primary); color: #fff; font-size: 15px; font-weight: 600; }
+	.cmp-off small { display: block; font-weight: 400; font-size: 13px; opacity: 0.85; margin-top: 8px; line-height: 1.6; }
+	.cmp-on { padding: 20px; border-radius: var(--radius-lg); background: var(--color-surface-raised); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm); font-size: 15px; font-weight: 600; }
+	.cmp-on small { display: block; font-weight: 400; font-size: 13px; color: var(--color-muted); margin-top: 8px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- COVER — the merchant back office. Gray floor, white work cards, green
+     only where something is an action or a success. -->
+<div class="topbar">
+	<span class="brand"><span class="bag"></span>Vetta</span>
+	<span class="searchbar">Search orders, products and customers</span>
+	<span class="spacer"></span>
+	<span class="store"><span class="init">VS</span><span>Vetta Supply</span></span>
+</div>
+
+<div class="admin">
+	<nav class="nav">
+		<div class="n-item is-active"><span class="g"></span>Home</div>
+		<div class="n-item"><span class="g"></span>Orders<span class="num">14</span></div>
+		<div class="n-item"><span class="g"></span>Products</div>
+		<div class="n-item"><span class="g"></span>Customers</div>
+		<div class="n-item"><span class="g"></span>Content</div>
+		<div class="n-item"><span class="g"></span>Finances</div>
+		<div class="n-item"><span class="g"></span>Analytics</div>
+		<div class="n-item"><span class="g"></span>Marketing</div>
+		<div class="n-item"><span class="g"></span>Discounts</div>
+	</nav>
+
+	<main class="work">
+		<div class="work-inner">
+			<div class="page-head">
+				<h1>Orders</h1>
+				<span class="badge gray">14 open</span>
+				<span class="spacer"></span>
+				<button class="btn btn-secondary">Export</button>
+				<button class="btn">Create order</button>
+			</div>
+
+			<div class="banner info">
+				<span class="ico">i</span>
+				<div><b>Payouts resume tomorrow</b><p>Your bank verification finished this morning. <a href="#">View payout schedule</a></p></div>
+			</div>
+			<div class="banner warn">
+				<span class="ico">!</span>
+				<div><b>2 orders are overdue for fulfillment</b><p>Both are ship-by today. <a href="#">Fulfill now</a></p></div>
+			</div>
+
+			<div class="card">
+				<div class="stats">
+					<div class="stat"><div class="k">Total sales</div><div class="v">$48,210</div><div class="delta">↑ 12.4%</div></div>
+					<div class="stat"><div class="k">Orders</div><div class="v">312</div><div class="delta">↑ 6.1%</div></div>
+					<div class="stat"><div class="k">Fulfilled</div><div class="v">298</div><div class="delta">↑ 4.8%</div></div>
+					<div class="stat"><div class="k">Returns</div><div class="v">7</div><div class="delta down">↓ 1.2%</div></div>
+				</div>
+			</div>
+
+			<div class="card">
+				<div class="card-head">
+					<h2>All orders</h2>
+					<span class="badge info"><span class="d"></span>Live</span>
+					<span class="spacer"></span>
+					<button class="btn btn-plain">Filter</button>
+					<button class="btn btn-plain">Sort</button>
+				</div>
+				<table class="index">
+					<thead>
+						<tr>
+							<th style="width:34px"><span class="cb checked"></span></th>
+							<th>Order</th><th class="hide-sm">Date</th><th class="hide-sm">Customer</th>
+							<th>Payment</th><th class="hide-sm">Fulfillment</th><th style="text-align:right">Total</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><span class="cb checked"></span></td>
+							<td class="order-id">#1042</td><td class="hide-sm">Apr 12</td><td class="hide-sm">Amara N.</td>
+							<td><span class="badge paid"><span class="d"></span>Paid</span></td>
+							<td class="hide-sm"><span class="badge gray"><span class="d"></span>Unfulfilled</span></td>
+							<td class="amt" style="text-align:right">$1,240.00</td>
+						</tr>
+						<tr>
+							<td><span class="cb"></span></td>
+							<td class="order-id">#1041</td><td class="hide-sm">Apr 12</td><td class="hide-sm">Jun S.</td>
+							<td><span class="badge info"><span class="d"></span>Pending</span></td>
+							<td class="hide-sm"><span class="badge gray"><span class="d"></span>Unfulfilled</span></td>
+							<td class="amt" style="text-align:right">$89.00</td>
+						</tr>
+						<tr>
+							<td><span class="cb"></span></td>
+							<td class="order-id">#1040</td><td class="hide-sm">Apr 11</td><td class="hide-sm">Harbor Dev</td>
+							<td><span class="badge paid"><span class="d"></span>Paid</span></td>
+							<td class="hide-sm"><span class="badge paid"><span class="d"></span>Fulfilled</span></td>
+							<td class="amt" style="text-align:right">$4,500.00</td>
+						</tr>
+						<tr>
+							<td><span class="cb"></span></td>
+							<td class="order-id">#1039</td><td class="hide-sm">Apr 11</td><td class="hide-sm">Mo O.</td>
+							<td><span class="badge due"><span class="d"></span>Overdue</span></td>
+							<td class="hide-sm"><span class="badge gray"><span class="d"></span>Unfulfilled</span></td>
+							<td class="amt" style="text-align:right">$32.50</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<!-- 01 -->
+			<section class="section">
+				<p class="section-label">01 — The card</p>
+				<h2>Border and shadow, never one without the other</h2>
+				<p class="lede">Every work surface is white, 8px-radius, closed by a hairline border and
+					lifted by a shadow so shallow it reads as a printed edge. A borderless shadow-only card
+					or a bare bordered rectangle both look like a different admin.</p>
+				<div class="swatches">
+					<div class="sw"><div class="fill" style="background: var(--color-surface)"></div><b>surface</b><span>#f6f6f7 · the floor</span></div>
+					<div class="sw"><div class="fill" style="background: var(--color-primary)"></div><b>primary</b><span>#008060 · action, paid</span></div>
+					<div class="sw"><div class="fill" style="background: var(--color-accent)"></div><b>accent</b><span>#5c6ac4 · links, info</span></div>
+					<div class="sw"><div class="fill" style="background: var(--color-danger)"></div><b>danger</b><span>#d72c0d · overdue</span></div>
+				</div>
+				<p class="note">Green is action and success only. A green heading, a green banner background, or a green decorative fill all break the rule — the merchant reads green as "this went through".</p>
+			</section>
+
+			<!-- 02 -->
+			<section class="section">
+				<p class="section-label">02 — Controls</p>
+				<h2>36px, calm, unmistakable</h2>
+				<div class="row" style="margin-top: 16px;">
+					<button class="btn">Create order</button>
+					<button class="btn btn-secondary">Export</button>
+					<button class="btn btn-plain">More actions</button>
+					<button class="btn btn-danger">Cancel order</button>
+					<button class="btn" disabled>Fulfilling…</button>
+				</div>
+				<div class="field" style="margin-top: 16px;">
+					<label class="label">Tracking number</label>
+					<input class="input" placeholder="1Z999AA10123456784">
+				</div>
+				<div class="row" style="margin-top: 16px;">
+					<span class="badge paid"><span class="d"></span>Paid</span>
+					<span class="badge info"><span class="d"></span>Pending</span>
+					<span class="badge due"><span class="d"></span>Overdue</span>
+					<span class="badge gray"><span class="d"></span>Unfulfilled</span>
+				</div>
+				<p class="note">Badges are always the same construction: a 15%-opacity fill, dark matching text, and a leading dot so status is legible without relying on hue alone.</p>
+			</section>
+
+			<!-- 03 MOBILE -->
+			<section class="section">
+				<p class="section-label">03 — Mobile</p>
+				<h2>The merchant is on their phone in a stockroom</h2>
+				<p class="lede">Fulfilment happens away from a desk, so the phone build is not a cut-down
+					admin — it is the same work with the columns that matter kept and everything else deferred.</p>
+				<div class="mobile">
+					<div class="phone">
+						<div class="phone-status"><span>9:41</span><span>LTE ▮</span></div>
+						<div class="phone-top"><span class="init">VS</span>Orders<span class="spacer"></span><span style="font-weight:400;font-size:11px;color:#b7babc">14 open</span></div>
+						<div class="phone-body">
+							<div class="banner warn" style="margin-bottom:10px;padding:10px;border-radius:var(--radius-md)">
+								<span class="ico" style="width:16px;height:16px;font-size:10px">!</span>
+								<div><b style="font-size:12px">2 orders overdue</b><p style="font-size:11px">Ship by today</p></div>
+							</div>
+							<div class="m-card">
+								<div class="m-stat"><span>Total sales</span><b>$48,210</b></div>
+								<div class="m-stat"><span>Orders</span><b>312</b></div>
+							</div>
+							<div class="m-card">
+								<div class="m-order">
+									<div class="l1"><b>#1042</b><span class="amt">$1,240.00</span></div>
+									<div class="l2"><span class="badge paid"><span class="d"></span>Paid</span><span>Amara N. · Apr 12</span></div>
+								</div>
+								<div class="m-order">
+									<div class="l1"><b>#1041</b><span class="amt">$89.00</span></div>
+									<div class="l2"><span class="badge info"><span class="d"></span>Pending</span><span>Jun S. · Apr 12</span></div>
+								</div>
+								<div class="m-order">
+									<div class="l1"><b>#1039</b><span class="amt">$32.50</span></div>
+									<div class="l2"><span class="badge due"><span class="d"></span>Overdue</span><span>Mo O. · Apr 11</span></div>
+								</div>
+							</div>
+						</div>
+						<div class="m-tabs">
+							<div class="is-active"><span class="g"></span>Home</div>
+							<div><span class="g"></span>Orders</div>
+							<div><span class="g"></span>Products</div>
+							<div><span class="g"></span>More</div>
+						</div>
+					</div>
+					<ul class="rules">
+						<li><b>&lt; 940px — nav</b>The 240px side nav becomes a four-item bottom bar; the rest of the destinations live behind "More". The dark top bar stays, since it is how the merchant knows which store they are in.</li>
+						<li><b>Index table</b>Below 720px date, customer and fulfilment leave the table. On the phone each order becomes a two-line block inside the same card: id and amount on top, status badge and customer below.</li>
+						<li><b>Cards</b>Keep border + shadow + 8px radius at 12px page gutters. Card gaps tighten 16px → 10px; nothing becomes full-bleed, because the white card is what separates work from floor.</li>
+						<li><b>Banners</b>Stay tinted and stay above the content, at reduced padding. They are the only element allowed to interrupt, so they must survive the breakpoint.</li>
+						<li><b>Bulk select</b>The checkbox column is dropped; multi-select moves to a long-press that turns the card into a selection state with an action bar pinned at the bottom.</li>
+						<li><b>Numbers</b>Amounts stay <code>tabular-nums</code> and never fall below 13px. The stat block reads as label-left / figure-right rather than stacked, so a glance down the column still aligns.</li>
+						<li><b>Targets</b>Buttons 36px → 44px, rows 44px → 56px. Primary actions in a detail view pin to the bottom of the viewport.</li>
+					</ul>
+				</div>
+			</section>
+
+			<!-- 04 DON'T -->
+			<section class="section">
+				<p class="section-label">04 — Off-style, for contrast</p>
+				<h2>What breaks the back office</h2>
+				<div class="compare">
+					<div class="cmp-off">Green as decoration
+						<small>Commerce green used as a large fill behind ordinary content. Green means "paid" and "go" here — spending it on decoration makes every real success state quieter.</small></div>
+					<div class="cmp-on">Same content, on-style
+						<small>White card, hairline border, shadow-sm, ink text. Green stays on the one button that creates something and on the Paid badge.</small></div>
+				</div>
+				<p class="note">Also out: borderless shadow-only cards, excel-like grids without a card wrapper, and a dark theme of any kind.</p>
+			</section>
+		</div>
+	</main>
+</div>
+
+</body>
+</html>

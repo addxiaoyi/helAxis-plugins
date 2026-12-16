@@ -4,30 +4,12 @@ import type { BrowserRuntimeController, RuntimeStatus } from "../runtime/runtime
 import { CapabilitiesSection, CliSection, ComparisonSection, PromptsSection } from "./GuideSections";
 import { RuntimeSection } from "./RuntimeSection";
 
-/** 上游项目：命令面、浏览器控制与安全开关都来自这里，页面上必须把出处写清楚。 */
-export const UPSTREAM_REPO_URL = "https://github.com/vercel-labs/agent-browser";
-
 /**
  * 面板需要的副作用出口。全部走 props 注入，组件本身不 import ctx——
  * 这样整页可以在 DOM 测试里用窄 fake 测出来，不必挂真实宿主。
  */
 export interface BrowserConsolePorts {
 	runtime: BrowserRuntimeController;
-	/** 用系统默认浏览器打开外链（宿主 `ctx.ui.openExternal`）。 */
-	openExternal: (url: string) => void;
-}
-
-/** 行内外链：沿用宿主正文链接的写法，不另做一套下划线样式。 */
-function ExternalLink({ onClick, children }: { onClick: () => void; children: string }): JSX.Element {
-	return (
-		<button
-			type="button"
-			className="text-foreground underline-offset-4 outline-none hover:underline focus-visible:underline"
-			onClick={onClick}
-		>
-			{children}
-		</button>
-	);
 }
 
 /**
@@ -37,8 +19,6 @@ function ExternalLink({ onClick, children }: { onClick: () => void; children: st
 export function BrowserConsole({ ports }: { ports: BrowserConsolePorts }): JSX.Element {
 	const { t } = useTranslation();
 	const [status, setStatus] = useState<RuntimeStatus>(() => ports.runtime.current());
-	const openRepo = (): void => ports.openExternal(UPSTREAM_REPO_URL);
-
 	useEffect(() => ports.runtime.subscribe(setStatus), [ports.runtime]);
 
 	return (
@@ -48,13 +28,7 @@ export function BrowserConsole({ ports }: { ports: BrowserConsolePorts }): JSX.E
 				<div className="mb-4">
 					<h1 className="text-[15px] font-semibold text-foreground">{t("console.title")}</h1>
 					<p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">{t("hero.tagline")}</p>
-					<p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[12px] text-muted-foreground">
-						<span>{t("hero.upstream")}</span>
-						<span aria-hidden="true">·</span>
-						<span>{t("hero.license")}</span>
-						<span aria-hidden="true">·</span>
-						<ExternalLink onClick={openRepo}>{t("hero.openRepo")}</ExternalLink>
-					</p>
+					<p className="mt-1 text-[12px] text-muted-foreground">{t("hero.runtimeLicense")}</p>
 				</div>
 
 				<RuntimeSection
@@ -71,9 +45,7 @@ export function BrowserConsole({ ports }: { ports: BrowserConsolePorts }): JSX.E
 
 				<div className="flex flex-col gap-1 px-4 text-[12px] leading-relaxed text-muted-foreground">
 					<p>{t("guide.newSession")}</p>
-					<p>
-						{t("footer.credit")} <ExternalLink onClick={openRepo}>{UPSTREAM_REPO_URL}</ExternalLink>
-					</p>
+					<p>{t("footer.credit")}</p>
 				</div>
 			</div>
 		</div>

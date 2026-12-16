@@ -1,0 +1,21 @@
+{
+	"name": "@helaxis/plugin-feishu",
+	"version": "1.0.4",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "vite build",
+		"check": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@tailwindcss/vite": "^4.1.12",
+		"@types/react": "^19.1.1",
+		"@vetta-org/plugin-sdk": "workspace:*",
+		"@vetta-org/plugin-vite": "workspace:*",
+		"@vetta-org/ui": "workspace:*",
+		"react": "19.1.1",
+		"typescript": "^5.9.2",
+		"vite": "^7.1.7",
+		"react-dom": "19.1.1"
+	}
+}

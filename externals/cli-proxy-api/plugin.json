@@ -1,0 +1,160 @@
+{
+  "id": "cli-proxy-api",
+  "name": "%name%",
+  "icon": "assets/nav-icon.png",
+  "version": "1.11.1",
+  "pluginApiVersion": "^2.4.0",
+  "entry": "dist/mf-manifest.json",
+  "styles": [
+    "dist/style.css"
+  ],
+  "moduleFederation": {
+    "remoteName": "cli_proxy_api",
+    "expose": "./plugin"
+  },
+  "permissions": [
+    "ui.slot.ability-detail",
+    "ui.slot.workspace-view",
+    "storage.read",
+    "storage.write",
+    "shell.openExternal",
+    "models.manage",
+    "media.provider.register"
+  ],
+  "providers": {
+    "services": [
+      {
+        "id": "proxy",
+        "runtime": {
+          "version": "8.0.52+gemini.1.0.5",
+          "platforms": {
+            "win32-x64": {
+              "executable": "core/cli-proxy-api.exe",
+              "artifacts": [
+                {
+                  "sha256": "395324dd124bd657bccd5fdf06119587cd7c87bddacff191d5f45431e8f08d23",
+                  "archive": "zip",
+                  "destination": "core"
+                },
+                {
+                  "sha256": "e712e4f2a6972b7a692c32fbc8cdf839fcde29428acc9ad98e26ff7212ac24ee",
+                  "archive": "zip",
+                  "destination": "plugins"
+                }
+              ]
+            },
+            "win32-arm64": {
+              "executable": "core/cli-proxy-api.exe",
+              "artifacts": [
+                {
+                  "sha256": "a487322a50ecf83b8184b4fb07ec87b686d3211ea89f9baffe0498be8cb2a999",
+                  "archive": "zip",
+                  "destination": "core"
+                },
+                {
+                  "sha256": "80b229c61d10cb34c0279beb93190411d48b055c9bd6f67248c4069ee4f08caa",
+                  "archive": "zip",
+                  "destination": "plugins"
+                }
+              ]
+            },
+            "darwin-x64": {
+              "executable": "core/cli-proxy-api",
+              "artifacts": [
+                {
+                  "sha256": "a9f91c8ae68536b43a6e34178bcc9bd3233c4f684e4b83015ca331eebf5292bb",
+                  "archive": "tar.gz",
+                  "destination": "core"
+                },
+                {
+                  "sha256": "575c8c5663df54dd6f9132f69795e5297967b5cee0ff500b585f866b1a5cd710",
+                  "archive": "zip",
+                  "destination": "plugins"
+                }
+              ]
+            },
+            "darwin-arm64": {
+              "executable": "core/cli-proxy-api",
+              "artifacts": [
+                {
+                  "sha256": "2294797c40ca0dffb89984e88efb242378cd538f3086ab301ad733c7c0c151c9",
+                  "archive": "tar.gz",
+                  "destination": "core"
+                },
+                {
+                  "sha256": "3c771ff57e607b40bf95753e0ad2fb01127a296fe4cbff79b49116cd2327b5bb",
+                  "archive": "zip",
+                  "destination": "plugins"
+                }
+              ]
+            },
+            "linux-x64": {
+              "executable": "core/cli-proxy-api",
+              "artifacts": [
+                {
+                  "sha256": "4f8855647b3107b83e6b4a2d9418f95d8c53c57827b7f0910cf5ee9c849ff88b",
+                  "archive": "tar.gz",
+                  "destination": "core"
+                },
+                {
+                  "sha256": "b0b202ff9466c6e1f7170577b9a0eb6bd1f5d8069747fce215583faebd3fab73",
+                  "archive": "zip",
+                  "destination": "plugins"
+                }
+              ]
+            },
+            "linux-arm64": {
+              "executable": "core/cli-proxy-api",
+              "artifacts": [
+                {
+                  "sha256": "1f231e6a76f1324b48f9712066b88e81f6de3fe21b29ce897069c36242510eb7",
+                  "archive": "tar.gz",
+                  "destination": "core"
+                },
+                {
+                  "sha256": "4e792bd079c2e1bae0134ee5e009317dbff8439d8fbed808aefb84dc44eb098c",
+                  "archive": "zip",
+                  "destination": "plugins"
+                }
+              ]
+            }
+          }
+        },
+        "credentials": [
+          {
+            "id": "api-key",
+            "bytes": 32
+          },
+          {
+            "id": "management-key",
+            "bytes": 32
+          }
+        ],
+        "templates": [
+          {
+            "source": "dist/assets/config.yaml.tpl",
+            "destination": "config.yaml",
+            "mode": "render"
+          }
+        ],
+        "process": {
+          "args": [
+            "--config",
+            "${VETTA_SERVICE_CACHE_DIR}/config.yaml"
+          ]
+        },
+        "health": {
+          "path": "/v1/models",
+          "credentialId": "api-key",
+          "timeoutMs": 60000,
+          "readiness": {
+            "mode": "plugin"
+          }
+        }
+      }
+    ]
+  },
+  "description": "%description%",
+  "author": "Vetta / Router For Me",
+  "defaultLocale": "en"
+}

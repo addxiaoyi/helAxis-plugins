@@ -5,8 +5,6 @@ import { designSystemById } from "./index";
 import type { DesignSystem } from "./types";
 
 /** 条目没写出处时的默认归属：资源仓库里那批的上游。 */
-const DEFAULT_SYSTEM_SOURCE = "https://github.com/VoltAgent/awesome-design-md";
-
 /**
  * 应用前的整包备份目录（固定路径，只留最近一份——新应用直接覆盖旧备份）。
  * 放在 .snapshots/ 下：引擎与画布的文件监听都跳过点开头目录，备份里的 tsx
@@ -31,9 +29,17 @@ export function designMdWithFrontmatter(system: DesignSystem): string {
 		"---",
 		`system: ${system.id}`,
 		`name: ${system.name}`,
-		// 条目自带出处与许可时以它为准，没写才回落到默认归属。
-		`source: ${system.source ?? DEFAULT_SYSTEM_SOURCE}`,
+		`source: ${JSON.stringify(system.attribution?.source ?? "helAxis design catalog")}`,
 		`license: ${system.license ?? "MIT"}`,
+		...(system.attribution
+			? [
+					`attribution: ${JSON.stringify(`${system.attribution.author ?? system.attribution.source} — ${system.attribution.note} (${system.attribution.license}; ${system.attribution.sourceUrl})`)}`,
+					...(system.attribution.author ? [`author: ${JSON.stringify(system.attribution.author)}`] : []),
+					`sourceUrl: ${JSON.stringify(system.attribution.sourceUrl)}`,
+					`attributionLicense: ${system.attribution.license}`,
+					`adaptation: ${JSON.stringify(system.attribution.note)}`,
+				]
+			: []),
 		"---",
 		"",
 		system.designMd,

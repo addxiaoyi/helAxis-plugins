@@ -4,7 +4,7 @@ import { DesignSystemPreview } from "../canvas/DesignSystemPreview";
 import { designSystemCategoryLabel, designSystemTagline } from "../design-systems/labels";
 import { parsePreviewTokens } from "../design-systems/preview-tokens";
 import type { DesignSystem } from "../design-systems/types";
-import { getPluginCtx, notify } from "../plugin-context";
+import { notify } from "../plugin-context";
 import { PluginPortal } from "../plugin-portal";
 import { DesignSystemDemo, designSystemDemoHtml } from "./DesignSystemDemo";
 import { openDemoInBrowser } from "./open-demo";
@@ -59,13 +59,6 @@ export function DesignSystemDetailDialog({ system, busy, onUse, onClose }: Desig
 		} finally {
 			setOpening(false);
 		}
-	};
-
-	const onOpenSource = (): void => {
-		if (!system.source) return;
-		void getPluginCtx()
-			.ui.openExternal(system.source)
-			.catch((error: unknown) => notify({ message: t("gallery.detail.openDemo.failed"), error }));
 	};
 
 	return (
@@ -139,28 +132,23 @@ export function DesignSystemDetailDialog({ system, busy, onUse, onClose }: Desig
 								<dt>{t("gallery.detail.resources")}</dt>
 								<dd className="text-foreground">{system.resources.length}</dd>
 							</div>
-							{system.author ? (
+							{system.attribution ? (
 								<div className="flex items-center gap-1.5">
-									<dt>{t("gallery.detail.author")}</dt>
-									<dd className="text-foreground">{system.author}</dd>
+									<dt>{t("gallery.detail.attribution")}</dt>
+									<dd className="text-foreground">
+										{system.attribution.author
+											? `${system.attribution.author} · ${system.attribution.source}`
+											: system.attribution.source}
+										<a href={system.attribution.sourceUrl} target="_blank" rel="noreferrer" className="ml-1 underline">
+											{system.attribution.license}
+										</a>
+									</dd>
 								</div>
 							) : null}
 							<div className="flex items-center gap-1.5">
 								<dt>{t("gallery.detail.license")}</dt>
 								<dd className="text-foreground">{system.license ?? "MIT"}</dd>
 							</div>
-							{system.source ? (
-								<button
-									type="button"
-									onClick={onOpenSource}
-									className="flex items-center gap-1 text-primary hover:underline"
-								>
-									{t("gallery.detail.source")}
-									<svg viewBox="0 0 24 24" className="size-3" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-										<path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
-									</svg>
-								</button>
-							) : null}
 						</dl>
 					</div>
 

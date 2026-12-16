@@ -9,6 +9,7 @@ export type DesignResourceRole = "spec" | "theme" | "demo" | "cover" | "preview"
  */
 export type DesignResource =
 	| { path: string; role?: DesignResourceRole; encoding: "text"; content: string; bytes: number }
+	| { path: string; role?: DesignResourceRole; encoding: "base64"; content: string; bytes: number; mimeType: string }
 	| { path: string; role?: DesignResourceRole; encoding: "binary"; url: string; bytes: number };
 
 /** 一个设计体系：theme.css 是单一真源，DESIGN.md 是给 agent 的完整规范。 */
@@ -35,14 +36,18 @@ export interface DesignSystem {
 	resources: readonly DesignResource[];
 	/** 完整 theme.css 内容（含 @theme 块），应用时原样写入。 */
 	themeCss: string;
-	/** Vetta 定制版 DESIGN.md 内容（不含 frontmatter，写入时由 apply 拼接）。 */
+	/** Catalog 生成的 DESIGN.md 内容（不含 frontmatter，写入时由 apply 拼接）。 */
 	designMd: string;
-	/** 内容出处，写进 DESIGN.md frontmatter 的 `source:`；缺省用内置的上游地址。 */
-	source?: string;
+	/** Original credit and license terms for attribution-licensed source material. */
+	attribution?: {
+		source: string;
+		sourceUrl?: string;
+		author?: string;
+		license: string;
+		note: string;
+	};
 	/** 条目版本（上游规定内容变了就 bump）；封面缓存靠它判断是否过期。 */
 	version?: string;
-	/** 作者署名，取自清单条目的 `author`（或早期条目的 `origin.author`）；清单没写就没有，UI 不显示也不猜。 */
-	author?: string;
-	/** 许可标识，写进 frontmatter 的 `license:`；缺省 MIT。 */
+	/** License identifier for bundled resources. */
 	license?: string;
 }

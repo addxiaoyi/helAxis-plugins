@@ -26,6 +26,5 @@
 		"fs.write"
 	],
 	"commands": ["git"],
-	"description": "%plugin.description%",
-	"author": "Vetta"
+	"description": "%plugin.description%"
 }

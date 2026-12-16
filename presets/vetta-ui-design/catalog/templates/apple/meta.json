@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"kind": "design-system",
+	"slug": "apple",
+	"name": "Apple",
+	"version": "1.1.1",
+	"order": 90,
+	"category": "consumer",
+	"vibe": "light",
+	"tags": [
+		"consumer",
+		"light"
+	],
+	"blurb": "Airy premium light neutrals; huge type, pill controls, generous curves and silence.",
+	"tagline": {
+		"en": "Big type, big air, premium calm",
+		"zh": "留白与大字，高级感的呼吸"
+	},
+	"license": "MIT",
+	"origin": {
+		"type": "curated",
+		"upstream": "https://github.com/VoltAgent/awesome-design-md",
+		"note": "Vetta-adapted from awesome-design-md (MIT)."
+	},
+	"assets": {
+		"spec": "DESIGN.md",
+		"theme": "theme.css",
+		"demo": "demo.html",
+		"cover": "cover.webp"
+	},
+	"collectedAt": "2026-08-11"
+}

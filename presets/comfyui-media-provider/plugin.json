@@ -22,7 +22,6 @@
 		]
 	},
 	"description": "%plugin.description%",
-	"author": "Vetta",
 	"defaultLocale": "zh",
 	"styles": [
 		"dist/style.css"

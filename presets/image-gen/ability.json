@@ -34,8 +34,8 @@
 						"icon": "solar:gallery-wide-linear"
 					},
 					{
-						"title": "开箱即用",
-						"description": "默认使用 Vetta 内置图像生成，无需申请任何 API Key。",
+						"title": "图像服务",
+						"description": "使用已配置的图像服务生成图片，密钥和额度要求由服务商决定。",
 						"icon": "solar:tuning-square-2-linear"
 					}
 				]
@@ -73,8 +73,8 @@
 								"icon": "solar:gallery-wide-linear"
 							},
 							{
-								"title": "Works out of the box",
-								"description": "Uses Vetta's built-in image generation by default — no API key needed.",
+								"title": "Image provider",
+								"description": "Generate images with a configured provider. API key requirements and quotas depend on the provider.",
 								"icon": "solar:tuning-square-2-linear"
 							}
 						]

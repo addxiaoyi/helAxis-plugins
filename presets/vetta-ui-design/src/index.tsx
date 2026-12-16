@@ -100,12 +100,11 @@ const DesignStyleLibrary = lazy(() => {
 export default definePlugin({
 	activate(ctx) {
 		setPluginCtx(ctx);
-		// 设计体系清单：冷启动延迟 1.5s 再动态加载拉取，避免启动瞬间解析整个清单同步模块。
-		// 拉不到就一直用内置/已有状态，用户不感知「源」，所以这里不等待、不报错。
+		// 目录随插件打包，延迟加载以免冷启动解析完整模板清单。
 		if (catalogRefreshTimer !== null) window.clearTimeout(catalogRefreshTimer);
 		catalogRefreshTimer = window.setTimeout(() => {
 			catalogRefreshTimer = null;
-			void import("./design-systems/catalog-sync").then((module) => module.refreshDesignCatalog(ctx));
+			void import("./design-systems/bundled-catalog").then((module) => module.loadBundledDesignCatalog());
 		}, CATALOG_REFRESH_DELAY_MS);
 		// 品牌图由宿主从 plugin.json#icon 解析后注入；插件不拼宿主协议、不 import 包内 png。
 		const packageIcon = ctx.plugin.iconUrl ? <VetdFileIcon src={ctx.plugin.iconUrl} /> : undefined;

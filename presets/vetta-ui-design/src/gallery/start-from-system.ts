@@ -49,7 +49,7 @@ const ROLE_HINTS: Partial<Record<DesignResourceRole, string>> = {
 	demo: "this style applied to a full page — Read it before your first frame (reference only, do not copy its markup)",
 	cover: "style cover image — visual reference",
 	preview: "style screenshot — visual reference",
-	package: "upstream source package",
+	package: "reference package",
 };
 
 /**
@@ -62,7 +62,7 @@ export function buildResourceIndex(systemName: string, written: readonly DesignR
 	return [
 		`# ${systemName} — style reference pack`,
 		"",
-		"Written by the Vetta design sidebar when the user picked this style.",
+		"Written by the helAxis design sidebar when the user picked this style.",
 		"Files in this pack:",
 		"",
 		...written.map((resource) => {
@@ -77,8 +77,6 @@ export function buildResourceIndex(systemName: string, written: readonly DesignR
 export const RESOURCE_INDEX_FILE = "INDEX.md";
 
 /** 下载二进制资源的超时：截图这类文件不大，卡住不如放弃。 */
-const BINARY_TIMEOUT_MS = 20_000;
-
 /**
  * 把一套体系的全部资源按仓库里的目录结构落到 `targetRoot`。
  *
@@ -112,20 +110,11 @@ async function writeResources(system: DesignSystem, targetRoot: string): Promise
 		try {
 			const slash = target.lastIndexOf("/");
 			if (slash > 0) await ctx.fs.createDirectory(target.slice(0, slash));
-			if (resource.encoding === "text") {
+			if (resource.encoding === "text" || resource.encoding === "base64") {
 				// spec 落盘时补上 frontmatter：出处和许可跟着资料走，agent 把它拷进设计时一并带过去。
 				const content = resource.role === "spec" ? designMdWithFrontmatter(system) : resource.content;
-				await ctx.fs.writeFile(target, content);
-			} else {
-				const response = await ctx.network.request<string>({
-					url: resource.url,
-					method: "GET",
-					responseType: "base64",
-					timeoutMs: BINARY_TIMEOUT_MS,
-				});
-				if (!response.ok || typeof response.body !== "string") continue;
-				await ctx.fs.writeFile(target, response.body, "base64");
-			}
+				await ctx.fs.writeFile(target, content, resource.encoding === "base64" ? "base64" : undefined);
+			} else continue;
 			written.push(resource);
 		} catch {
 			// 单份资源写不下来就跳过，别让整个「从风格开工」失败。

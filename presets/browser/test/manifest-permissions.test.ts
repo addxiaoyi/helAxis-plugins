@@ -19,6 +19,7 @@ describe("Browser preset manifest", () => {
 				"browser.interact",
 				"browser.profile.persist",
 				"browser.attach",
+				"shell.openExternal",
 			]),
 		);
 		expect(manifest.commands).toBeUndefined();

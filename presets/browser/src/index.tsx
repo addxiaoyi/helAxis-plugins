@@ -5,7 +5,7 @@ import { BrowserRuntimeController } from "./runtime/runtime-controller";
 import "./style.css";
 
 /**
- * 浏览器操作：安装 vercel-labs/agent-browser，并向 Agent 提供按需 CLI Skill。
+ * 浏览器操作：安装受控版本的浏览器运行时，并向 Agent 提供按需 CLI Skill。
  *
  * Agent 直接调用 upstream CLI，使用自己的 session；插件代码仍可通过 ctx.browser API 使用
  * 宿主浏览器能力，两条调用面不共享活跃 session。
@@ -29,14 +29,7 @@ export default definePlugin({
 		});
 		controller = runtime;
 
-		const ports: BrowserConsolePorts = {
-			runtime,
-			openExternal: (url) => {
-				void ctx.ui.openExternal(url).catch((error: unknown) => {
-					ctx.ui.notify({ message: "打开链接失败", error, variant: "error" });
-				});
-			},
-		};
+		const ports: BrowserConsolePorts = { runtime };
 		ctx.ui.registerWorkspaceView({
 			id: VIEW_ID,
 			label: "%view.console.label%",

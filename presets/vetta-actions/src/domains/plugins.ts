@@ -151,7 +151,7 @@ const manageSchema: PluginJsonSchema = {
 
 const queryExamples: PluginAppActionExample<PluginsQueryInput>[] = [
 	{ description: "列出插件", input: { operation: "list" } },
-	{ description: "读取正在运行的 Vetta 支持的 Plugin API 版本", input: { operation: "host" } },
+	{ description: "读取正在运行的 helAxis 支持的 Plugin API 版本", input: { operation: "host" } },
 ];
 const manageExamples: PluginAppActionExample<PluginsManageInput>[] = [
 	{ description: "停用插件", input: { operation: "set-enabled", id: "my-plugin", enabled: false } },

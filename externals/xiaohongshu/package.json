@@ -1,0 +1,28 @@
+{
+	"name": "@helaxis/plugin-xiaohongshu",
+	"version": "1.1.22",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "vite build",
+		"check": "tsc --noEmit"
+	},
+	"dependencies": {
+		"qrcode": "^1.5.4"
+	},
+	"devDependencies": {
+		"@iconify-json/solar": "^1.2.5",
+		"@iconify/tailwind4": "^1.0.6",
+		"@tailwindcss/vite": "^4.1.12",
+		"@types/qrcode": "^1.5.5",
+		"@types/react": "^19.1.1",
+		"@types/react-dom": "^19.1.1",
+		"@vetta-org/plugin-sdk": "workspace:*",
+		"@vetta-org/plugin-vite": "workspace:*",
+		"react": "19.1.1",
+		"react-dom": "19.1.1",
+		"tailwindcss": "^4.3.3",
+		"typescript": "^5.9.2",
+		"vite": "^7.1.7"
+	}
+}

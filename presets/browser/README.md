@@ -14,7 +14,7 @@ Plugin -> ctx.browser -> Plugin Capability Adapter
        -> BrowserEngine adapter -> agent-browser
 ```
 
-- Desktop 通过托管 npm 前缀锁定 `agent-browser` 版本，Agent shell 直接使用该 CLI。Skill 会先检查版本与浏览器健康状态；缺失时在确认 Vetta 私有 npm prefix 后自动安装，插件面板保留为人工安装与诊断兜底。
+- Desktop 通过托管 npm 前缀锁定 `agent-browser` 版本，Agent shell 直接使用该 CLI。Skill 会先检查版本与浏览器健康状态；缺失时在确认 helAxis 私有 npm prefix 后自动安装，插件面板保留为人工安装与诊断兜底。
 - 每个 Coding Agent Session 获得唯一的 `VETTA_AGENT_SESSION_ID`；Skill 要求所有浏览器与页面状态操作用它作为 upstream `--session`，安装、诊断和内置手册读取不绑定 session。
 - Agent CLI 的 daemon、页面状态和 profile 不属于 `BrowserAutomationService`，也不与 `ctx.browser` API 共享。
 - `ctx.browser` 公共 API、namespace 隔离和宿主生命周期保持不变。
@@ -25,7 +25,7 @@ Plugin -> ctx.browser -> Plugin Capability Adapter
 
 不要把邮箱、密码、Cookie、token 等敏感内容写进 `profileId`。
 
-Agent CLI 使用 upstream 的完整命令面和配置；Browser Plugin 不再用设置页代理 CLI 参数。需要限制输出、窗口模式或域名时，由 Skill/Agent 使用 upstream 的 `--max-output`、`--headed`、`--allowed-domains` 等参数。Plugin API 的授权和域名范围仍由原 Capability 合同负责。
+Agent CLI 使用完整的命令面和配置；Browser Plugin 不再用设置页代理 CLI 参数。需要限制输出、窗口模式或域名时，由 Skill/Agent 使用 `--max-output`、`--headed`、`--allowed-domains` 等参数。Plugin API 的授权和域名范围仍由原 Capability 合同负责。
 
 ## 登录态迁移
 

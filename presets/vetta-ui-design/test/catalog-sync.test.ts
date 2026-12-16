@@ -280,10 +280,10 @@ describe("repoRootUrl", () => {
 	it("剥掉清单自身的路径，得到仓库根", () => {
 		// 资源地址是相对仓库根的；直接拿清单地址当 base 会多出一段 .vetta/。
 		expect(repoRootUrl(DESIGN_CATALOG_SOURCES[0])).toBe(
-			"https://raw.githubusercontent.com/openvetta/vetta-design-templates/main/",
+			"https://raw.githubusercontent.com/addxiaoyi/vetta-design-templates/main/",
 		);
 		expect(repoRootUrl(DESIGN_CATALOG_SOURCES[1])).toBe(
-			"https://cdn.jsdelivr.net/gh/openvetta/vetta-design-templates@main/",
+			"https://cdn.jsdelivr.net/gh/addxiaoyi/vetta-design-templates@main/",
 		);
 	});
 

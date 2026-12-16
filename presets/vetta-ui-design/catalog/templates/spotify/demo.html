@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotify — component reference</title>
+<style>
+	/* Mirrors theme.css. Plain custom properties so this file opens standalone. */
+	:root {
+		--color-primary: #1db954;
+		--color-primary-foreground: #000000;
+		--color-surface: #121212;
+		--color-surface-foreground: #ffffff;
+		--color-surface-raised: #1f1f1f;
+		--color-muted: #a7a7a7;
+		--color-accent: #1ed760;
+		--color-danger: #f15e6c;
+		--color-border: #2a2a2a;
+
+		--radius-sm: 4px;
+		--radius-md: 6px;
+		--radius-lg: 8px;
+		--radius-xl: 12px;
+		--radius-2xl: 16px;
+
+		--shadow-sm: 0 2px 4px rgb(0 0 0 / 0.4);
+		--shadow-md: 0 8px 24px rgb(0 0 0 / 0.5);
+		--shadow-lg: 0 16px 56px rgb(0 0 0 / 0.7);
+
+		--sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	}
+
+	*, *::before, *::after { box-sizing: border-box; }
+	body {
+		margin: 0;
+		background: #000;
+		color: var(--color-surface-foreground);
+		font-family: var(--sans);
+		font-size: 14px;
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
+	}
+	/* Loud and confident: black weights, tight tracking, sentence case. */
+	h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; }
+	p { margin: 0; }
+	::selection { background: rgb(29 185 84 / 0.4); }
+	.spacer { flex: 1; }
+	.muted { color: var(--color-muted); }
+
+	/* ── App shell: black gutters, rounded panels floating on them ── */
+	.app { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 8px; }
+	@media (min-width: 940px) { .app { grid-template-columns: 240px 1fr; height: 88vh; min-height: 660px; } }
+
+	.rail { display: none; background: var(--color-surface); border-radius: var(--radius-lg); padding: 16px 12px; }
+	@media (min-width: 940px) { .rail { display: block; } }
+	.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; padding: 0 6px 18px; }
+	.logo .mk { width: 26px; height: 26px; border-radius: 50%; background: var(--color-primary); }
+	.r-item { display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 8px; border-radius: var(--radius-md); color: var(--color-muted); font-weight: 700; font-size: 15px; }
+	.r-item .g { width: 18px; height: 18px; border: 2px solid currentColor; border-radius: 4px; flex: none; }
+	.r-item.is-active { color: #fff; }
+	.r-divider { height: 1px; background: var(--color-border); margin: 14px 6px; }
+	.r-play { display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: var(--radius-sm); color: var(--color-muted); font-size: 13px; }
+	.r-play .art { width: 34px; height: 34px; border-radius: var(--radius-sm); flex: none; }
+	.r-play b { display: block; color: #fff; font-size: 14px; font-weight: 500; }
+	.r-play.is-playing b { color: var(--color-accent); }
+
+	.main { background: var(--color-surface); border-radius: var(--radius-lg); overflow: hidden; min-width: 0; }
+	.main-top { display: flex; align-items: center; gap: 12px; padding: 14px 20px; }
+	.circle-btn { width: 32px; height: 32px; border-radius: 50%; background: rgb(0 0 0 / 0.7); display: grid; place-items: center; color: #fff; font-size: 12px; flex: none; }
+
+	/* Header washes into the art color — the album is the light source. */
+	.plhead {
+		display: flex; align-items: flex-end; gap: 22px; padding: 8px 20px 24px; flex-wrap: wrap;
+		background: linear-gradient(180deg, #2f6f47 0%, rgb(24 24 24 / 0.85) 100%);
+	}
+	@media (min-width: 768px) { .plhead { padding: 16px 32px 28px; } }
+	.cover {
+		width: 148px; height: 148px; flex: none; border-radius: var(--radius-sm);
+		box-shadow: var(--shadow-lg);
+		background: linear-gradient(135deg, #1db954, #0d4d2a 70%, #08331c);
+		display: grid; place-items: center; font-weight: 800; font-size: 30px; letter-spacing: -0.04em; color: rgb(255 255 255 / 0.92);
+	}
+	@media (min-width: 768px) { .cover { width: 192px; height: 192px; } }
+	.plhead .k { font-size: 12px; font-weight: 700; }
+	.plhead h1 { font-size: 40px; margin: 6px 0 12px; font-weight: 800; }
+	@media (min-width: 768px) { .plhead h1 { font-size: 68px; letter-spacing: -0.045em; } }
+	.plhead .meta { font-size: 13px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+	.plhead .meta b { font-weight: 700; }
+
+	.actions { display: flex; align-items: center; gap: 22px; padding: 20px; }
+	@media (min-width: 768px) { .actions { padding: 22px 32px; } }
+	/* The green pill with black bold text — the single most protected element. */
+	.play {
+		width: 56px; height: 56px; border-radius: 50%; border: 0;
+		background: var(--color-primary); color: var(--color-primary-foreground);
+		font-size: 20px; cursor: pointer; flex: none;
+		display: grid; place-items: center;
+		transition: transform 140ms ease, background-color 140ms ease;
+	}
+	.play:hover { transform: scale(1.06); background: var(--color-accent); }
+	.play:focus-visible { outline: none; box-shadow: 0 0 0 4px rgb(29 185 84 / 0.4); }
+	.icon-btn { background: transparent; border: 0; color: var(--color-muted); font-size: 22px; cursor: pointer; }
+	.icon-btn:hover { color: #fff; }
+
+	/* ── Track rows: 56px, index / title / artist / duration ──────── */
+	.tracks { padding: 0 8px 20px; }
+	@media (min-width: 768px) { .tracks { padding: 0 20px 24px; } }
+	.thead { display: flex; align-items: center; gap: 14px; padding: 6px 12px; border-bottom: 1px solid var(--color-border); font-size: 12px; color: var(--color-muted); letter-spacing: 0.04em; }
+	.trow { display: flex; align-items: center; gap: 14px; height: 56px; padding: 0 12px; border-radius: var(--radius-sm); }
+	.trow:hover { background: rgb(255 255 255 / 0.1); }
+	.tindex { width: 18px; flex: none; text-align: right; color: var(--color-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+	.tart { width: 40px; height: 40px; border-radius: 3px; flex: none; }
+	.tname { min-width: 0; flex: 1; }
+	.tname b { display: block; font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.tname span { font-size: 13px; color: var(--color-muted); }
+	.trow.is-playing .tname b { color: var(--color-accent); }
+	.talbum { flex: 1; min-width: 0; font-size: 13px; color: var(--color-muted); display: none; }
+	@media (min-width: 820px) { .talbum { display: block; } }
+	.tdur { flex: none; font-size: 13px; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+	/* Equalizer bars: the accent's only other job. */
+	.eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; width: 16px; flex: none; }
+	.eq i { width: 3px; background: var(--color-accent); display: block; }
+	.eq i:nth-child(1) { height: 6px; } .eq i:nth-child(2) { height: 14px; } .eq i:nth-child(3) { height: 9px; }
+
+	/* ── Shelves ──────────────────────────────────────────────────── */
+	.shelf { padding: 8px 20px 28px; }
+	@media (min-width: 768px) { .shelf { padding: 8px 32px 32px; } }
+	.shelf-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+	.shelf-head h2 { font-size: 22px; }
+	.shelf-head span { font-size: 12px; font-weight: 700; color: var(--color-muted); letter-spacing: 0.04em; }
+	.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+	@media (min-width: 620px) { .cards { grid-template-columns: repeat(4, 1fr); } }
+	.card { background: var(--color-surface-raised); border-radius: var(--radius-lg); padding: 14px; position: relative; transition: background-color 200ms ease; }
+	.card:hover { background: #2a2a2a; }
+	.card .art { aspect-ratio: 1; border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
+	.card b { display: block; margin-top: 14px; font-size: 15px; font-weight: 700; }
+	.card span { font-size: 13px; color: var(--color-muted); }
+	.card .fab { position: absolute; right: 22px; top: 128px; width: 44px; height: 44px; border-radius: 50%; background: var(--color-primary); color: #000; display: grid; place-items: center; box-shadow: var(--shadow-md); opacity: 0; transform: translateY(6px); transition: opacity 180ms ease, transform 180ms ease; }
+	.card:hover .fab { opacity: 1; transform: translateY(0); }
+	@media (max-width: 620px) { .card .fab { display: none; } }
+
+	/* ── Now-playing bar ──────────────────────────────────────────── */
+	.nowbar { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: #000; }
+	.nowbar .art { width: 46px; height: 46px; border-radius: var(--radius-sm); flex: none; }
+	.nowbar .n b { display: block; font-size: 14px; font-weight: 500; }
+	.nowbar .n span { font-size: 12px; color: var(--color-muted); }
+	.bar { flex: 1; max-width: 420px; height: 4px; border-radius: 2px; background: #4d4d4d; display: none; }
+	@media (min-width: 720px) { .bar { display: block; } }
+	.bar .fill { display: block; height: 100%; width: 42%; border-radius: 2px; background: #fff; }
+
+	/* ── Reference sections ───────────────────────────────────────── */
+	.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 90px; }
+	@media (min-width: 768px) { .wrap { padding: 0 32px 112px; } }
+	.section { padding-top: 56px; }
+	.section-label { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 10px; }
+	.section h2 { font-size: 28px; }
+	@media (min-width: 768px) { .section h2 { font-size: 34px; } }
+	.lede { color: var(--color-muted); margin-top: 12px; max-width: 62ch; font-size: 15px; }
+	.note { margin-top: 18px; font-size: 13px; color: var(--color-muted); }
+	.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+	/* ── Buttons: full pills, green means play ────────────────────── */
+	.btn {
+		font: inherit; font-size: 15px; font-weight: 700;
+		height: 48px; padding: 0 32px;
+		border: 0; border-radius: 9999px;
+		background: var(--color-primary); color: var(--color-primary-foreground);
+		cursor: pointer; transition: transform 140ms ease, background-color 140ms ease;
+	}
+	.btn:hover { transform: scale(1.04); background: var(--color-accent); }
+	.btn:focus-visible { outline: none; box-shadow: 0 0 0 4px rgb(29 185 84 / 0.4); }
+	.btn-outline { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px #7c7c7c; }
+	.btn-outline:hover { background: transparent; box-shadow: inset 0 0 0 1px #fff; }
+	.btn-plain { background: transparent; color: var(--color-muted); padding: 0 12px; }
+	.btn-plain:hover { color: #fff; transform: none; }
+	.btn[disabled] { cursor: not-allowed; background: #363636; color: #7c7c7c; transform: none; }
+
+	.swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 24px; }
+	@media (min-width: 720px) { .swatches { grid-template-columns: repeat(4, 1fr); } }
+	.sw .fill { height: 62px; border-radius: var(--radius-lg); }
+	.sw b { display: block; font-size: 13px; font-weight: 700; margin-top: 8px; }
+	.sw span { font-size: 12px; color: var(--color-muted); }
+
+	/* ── Mobile ───────────────────────────────────────────────────── */
+	.mobile { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 28px; align-items: start; }
+	@media (min-width: 860px) { .mobile { grid-template-columns: 286px 1fr; gap: 44px; } }
+	.phone {
+		width: 286px; max-width: 100%; margin: 0 auto;
+		border-radius: 28px; overflow: hidden;
+		background: var(--color-surface); box-shadow: var(--shadow-lg);
+	}
+	.phone-hd { background: linear-gradient(180deg, #2f6f47, var(--color-surface) 92%); padding: 12px 16px 18px; }
+	.phone-status { display: flex; justify-content: space-between; font-size: 10px; color: rgb(255 255 255 / 0.75); }
+	.m-cover { width: 148px; height: 148px; margin: 16px auto 0; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); background: linear-gradient(135deg, #1db954, #0d4d2a 70%, #08331c); display: grid; place-items: center; font-weight: 800; font-size: 22px; }
+	.phone-hd h4 { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; margin: 16px 0 4px; }
+	.phone-hd .meta { font-size: 11px; color: var(--color-muted); }
+	.m-actions { display: flex; align-items: center; gap: 16px; padding: 12px 16px 6px; }
+	.m-actions .play { width: 46px; height: 46px; font-size: 17px; margin-left: auto; }
+	.m-trow { display: flex; align-items: center; gap: 10px; padding: 8px 16px; }
+	.m-trow .tart { width: 36px; height: 36px; }
+	.m-trow b { display: block; font-size: 13px; font-weight: 500; }
+	.m-trow span { font-size: 11px; color: var(--color-muted); }
+	.m-now { display: flex; align-items: center; gap: 10px; margin: 10px 8px 6px; padding: 8px 10px; border-radius: var(--radius-md); background: #3a2f2a; }
+	.m-now .art { width: 32px; height: 32px; border-radius: 3px; }
+	.m-now b { font-size: 12px; display: block; }
+	.m-now span { font-size: 10px; color: var(--color-muted); }
+	.m-tabs { display: flex; background: #101010; }
+	.m-tabs div { flex: 1; text-align: center; font-size: 10px; color: var(--color-muted); padding: 8px 0 14px; font-weight: 700; }
+	.m-tabs .is-active { color: #fff; }
+	.m-tabs .g { display: block; width: 17px; height: 17px; border: 2px solid currentColor; border-radius: 4px; margin: 0 auto 4px; }
+
+	.rules { margin: 0; padding: 0; list-style: none; }
+	.rules li { padding: 14px 0; border-bottom: 1px solid var(--color-border); font-size: 14px; color: var(--color-muted); }
+	.rules b { display: block; color: #fff; font-size: 15px; font-weight: 700; margin-bottom: 3px; letter-spacing: -0.01em; }
+
+	/* ── Off-style ────────────────────────────────────────────────── */
+	.compare { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
+	@media (min-width: 720px) { .compare { grid-template-columns: repeat(2, 1fr); } }
+	.cmp-off { padding: 22px; border-radius: var(--radius-lg); background: rgb(29 185 84 / 0.16); border: 1px solid rgb(29 185 84 / 0.4); color: var(--color-primary); font-size: 15px; font-weight: 700; }
+	.cmp-off small { display: block; font-weight: 400; font-size: 13px; color: var(--color-muted); margin-top: 8px; line-height: 1.6; }
+	.cmp-on { padding: 22px; border-radius: var(--radius-lg); background: var(--color-surface-raised); font-size: 15px; font-weight: 700; }
+	.cmp-on small { display: block; font-weight: 400; font-size: 13px; color: var(--color-muted); margin-top: 8px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- COVER — the playlist. Layers of near-black, cover art as the light source,
+     and exactly one green circle that means play. -->
+<div class="app">
+	<aside class="rail">
+		<div class="logo"><span class="mk"></span>Vetta</div>
+		<div class="r-item is-active"><span class="g"></span>Home</div>
+		<div class="r-item"><span class="g"></span>Search</div>
+		<div class="r-item"><span class="g"></span>Your library</div>
+		<div class="r-divider"></div>
+		<div class="r-play is-playing"><span class="art" style="background:linear-gradient(135deg,#1db954,#0d4d2a)"></span><span><b>Deep focus</b>Playlist</span></div>
+		<div class="r-play"><span class="art" style="background:linear-gradient(135deg,#c94b8c,#4a1237)"></span><span><b>Night drive</b>Playlist</span></div>
+		<div class="r-play"><span class="art" style="background:linear-gradient(135deg,#e3a04c,#5a3510)"></span><span><b>Warm starts</b>Playlist</span></div>
+		<div class="r-play"><span class="art" style="background:linear-gradient(135deg,#4c7de3,#122b5a)"></span><span><b>Long reads</b>Playlist</span></div>
+	</aside>
+
+	<main class="main">
+		<div class="main-top">
+			<span class="circle-btn">‹</span><span class="circle-btn">›</span>
+			<span class="spacer"></span>
+			<button class="btn btn-outline" style="height:36px;font-size:13px;padding:0 18px">Upgrade</button>
+		</div>
+
+		<div class="plhead">
+			<div class="cover">DF</div>
+			<div>
+				<div class="k">Public playlist</div>
+				<h1>Deep focus</h1>
+				<div class="meta"><b>Vetta</b><span class="muted">· 48 songs, about 2 hr 40 min</span></div>
+			</div>
+		</div>
+
+		<div class="actions">
+			<button class="play">▶</button>
+			<button class="icon-btn">＋</button>
+			<button class="icon-btn">···</button>
+		</div>
+
+		<div class="tracks">
+			<div class="thead"><span style="width:18px;text-align:right">#</span><span style="width:40px"></span><span class="spacer">Title</span><span style="width:60px;text-align:right">Time</span></div>
+			<div class="trow is-playing">
+				<span class="eq"><i></i><i></i><i></i></span>
+				<span class="tart" style="background:linear-gradient(135deg,#1db954,#0a3a20)"></span>
+				<span class="tname"><b>Hairline</b><span>Ana Rivera</span></span>
+				<span class="talbum">Tokens</span><span class="tdur">3:42</span>
+			</div>
+			<div class="trow">
+				<span class="tindex">2</span>
+				<span class="tart" style="background:linear-gradient(135deg,#3f6fd8,#12224a)"></span>
+				<span class="tname"><b>Raised surface</b><span>Jun Sun</span></span>
+				<span class="talbum">Layers</span><span class="tdur">4:08</span>
+			</div>
+			<div class="trow">
+				<span class="tindex">3</span>
+				<span class="tart" style="background:linear-gradient(135deg,#c04f7a,#3d1024)"></span>
+				<span class="tname"><b>Sentence case</b><span>Mo Okafor</span></span>
+				<span class="talbum">Type</span><span class="tdur">2:55</span>
+			</div>
+			<div class="trow">
+				<span class="tindex">4</span>
+				<span class="tart" style="background:linear-gradient(135deg,#d99a3c,#4a2f0c)"></span>
+				<span class="tname"><b>Pill shape</b><span>Kaori Mori</span></span>
+				<span class="talbum">Controls</span><span class="tdur">3:20</span>
+			</div>
+		</div>
+
+		<div class="shelf">
+			<div class="shelf-head"><h2>Made for you</h2><span>Show all</span></div>
+			<div class="cards">
+				<div class="card"><div class="art" style="background:linear-gradient(135deg,#1db954,#0a3a20)"></div><span class="fab">▶</span><b>Daily mix 1</b><span>Ana Rivera, Jun Sun</span></div>
+				<div class="card"><div class="art" style="background:linear-gradient(135deg,#3f6fd8,#12224a)"></div><span class="fab">▶</span><b>Daily mix 2</b><span>Mo Okafor, Kaori Mori</span></div>
+				<div class="card"><div class="art" style="background:linear-gradient(135deg,#c04f7a,#3d1024)"></div><span class="fab">▶</span><b>Discover weekly</b><span>Your weekly mixtape</span></div>
+				<div class="card"><div class="art" style="background:linear-gradient(135deg,#d99a3c,#4a2f0c)"></div><span class="fab">▶</span><b>Release radar</b><span>Catch all the latest</span></div>
+			</div>
+		</div>
+	</main>
+</div>
+
+<div class="nowbar">
+	<span class="art" style="background:linear-gradient(135deg,#1db954,#0a3a20)"></span>
+	<span class="n"><b>Hairline</b><span>Ana Rivera</span></span>
+	<span class="spacer"></span>
+	<span class="bar"><span class="fill"></span></span>
+	<span class="spacer"></span>
+	<span class="muted" style="font-size:12px">1:34 / 3:42</span>
+</div>
+
+<div class="wrap">
+
+	<!-- 01 -->
+	<section class="section">
+		<p class="section-label">01 — The green rule</p>
+		<h2>Green is a button, never a color</h2>
+		<p class="lede">The electric green exists to mean play. It fills pills and circles with black
+			bold labels on top, and it drives the equalizer bars on the row that is currently sounding.
+			It is never a text color, never a background wash, and never a tinted panel.</p>
+		<div class="row" style="margin-top: 24px;">
+			<button class="btn">Play</button>
+			<button class="btn btn-outline">Follow</button>
+			<button class="btn btn-plain">···</button>
+			<button class="btn" disabled>Unavailable</button>
+		</div>
+		<div class="swatches">
+			<div class="sw"><div class="fill" style="background: var(--color-primary)"></div><b>primary</b><span>#1db954 · play only</span></div>
+			<div class="sw"><div class="fill" style="background: var(--color-accent)"></div><b>accent</b><span>#1ed760 · live, hover</span></div>
+			<div class="sw"><div class="fill" style="background: var(--color-surface)"></div><b>surface</b><span>#121212 · base layer</span></div>
+			<div class="sw"><div class="fill" style="background: var(--color-surface-raised)"></div><b>raised</b><span>#1f1f1f · cards, rows</span></div>
+		</div>
+		<p class="note">Depth is a lightness step between layers, plus a white/10 wash on hover. There are almost no borders in this system — one shade lighter is the separator.</p>
+	</section>
+
+	<!-- 02 -->
+	<section class="section">
+		<p class="section-label">02 — Type</p>
+		<h2>Big, black, and in sentence case</h2>
+		<p class="lede">A playlist title runs 68px at weight 800 with −0.045em tracking. Shelf titles are
+			22px bold. There are no timid headings anywhere, and title case never appears — it is
+			"Made for you", not "Made For You".</p>
+	</section>
+
+	<!-- 03 MOBILE -->
+	<section class="section">
+		<p class="section-label">03 — Mobile</p>
+		<h2>The stage gets smaller, not quieter</h2>
+		<p class="lede">Phone layout keeps the art wash, the oversized title and the green circle. What
+			goes is the album column, the side rail and the desktop now-playing bar — replaced by a floating
+			mini-player that keeps the current track one tap away.</p>
+		<div class="mobile">
+			<div class="phone">
+				<div class="phone-hd">
+					<div class="phone-status"><span>9:41</span><span>LTE ▮</span></div>
+					<div class="m-cover">DF</div>
+					<h4>Deep focus</h4>
+					<div class="meta">Vetta · 48 songs · 2 hr 40 min</div>
+				</div>
+				<div class="m-actions">
+					<span class="icon-btn" style="font-size:18px">＋</span>
+					<span class="icon-btn" style="font-size:18px">↓</span>
+					<span class="icon-btn" style="font-size:18px">···</span>
+					<button class="play">▶</button>
+				</div>
+				<div class="m-trow"><span class="tart" style="background:linear-gradient(135deg,#1db954,#0a3a20)"></span><span><b style="color:var(--color-accent)">Hairline</b><span>Ana Rivera</span></span><span class="spacer"></span><span class="eq"><i></i><i></i><i></i></span></div>
+				<div class="m-trow"><span class="tart" style="background:linear-gradient(135deg,#3f6fd8,#12224a)"></span><span><b>Raised surface</b><span>Jun Sun</span></span></div>
+				<div class="m-trow"><span class="tart" style="background:linear-gradient(135deg,#c04f7a,#3d1024)"></span><span><b>Sentence case</b><span>Mo Okafor</span></span></div>
+				<div class="m-now"><span class="art" style="background:linear-gradient(135deg,#1db954,#0a3a20)"></span><span><b>Hairline</b><span>Ana Rivera</span></span><span class="spacer"></span><span style="font-size:14px">▶</span></div>
+				<div class="m-tabs">
+					<div class="is-active"><span class="g"></span>Home</div>
+					<div><span class="g"></span>Search</div>
+					<div><span class="g"></span>Library</div>
+					<div><span class="g"></span>Premium</div>
+				</div>
+			</div>
+			<ul class="rules">
+				<li><b>The art wash</b>The gradient pulled from the cover stays at the top of the screen. It is the only source of color in the layout, so it survives every breakpoint.</li>
+				<li><b>Title scale</b>68px → 24px, still weight 800 with tight tracking. It stays the largest thing on the screen relative to everything around it.</li>
+				<li><b>Track rows</b>56px → 52px; the album column and the track index leave, cover art and artist stay. The equalizer bars stay on the sounding row — that is how you find your place.</li>
+				<li><b>Shelves</b>Four-up card grids become a horizontally scrolling row with the same 8px radius and 16px gaps. Cards keep their raised fill; the hover play circle is dropped rather than made permanent.</li>
+				<li><b>Mini player</b>The desktop bottom bar becomes a floating rounded strip above the tab bar, tinted from the current art. Tapping it expands to the full player.</li>
+				<li><b>Green</b>Exactly one green element per screen: the play circle. On the mini player the control is a plain white glyph, so the rule is not diluted.</li>
+				<li><b>Targets</b>The play circle is 56px on desktop and never smaller than 46px on touch. Icon buttons grow to 44px hit areas while keeping their 18–22px glyphs.</li>
+			</ul>
+		</div>
+	</section>
+
+	<!-- 04 DON'T -->
+	<section class="section">
+		<p class="section-label">04 — Off-style, for contrast</p>
+		<h2>What breaks the stage</h2>
+		<div class="compare">
+			<div class="cmp-off">Green tinted panel
+				<small>Green at 16% as a background · green text · a hairline border in the accent color. Every one of those spends the play color on something that is not play.</small></div>
+			<div class="cmp-on">Same content, on-style
+				<small>#1f1f1f raised layer, white text, muted secondary, no border. If it needs to stand out, it gets one step lighter — not a hue.</small></div>
+		</div>
+		<p class="note">Also out: a light theme, thin gray hairline chrome, small timid headings, black text on dark layers, and title case anywhere.</p>
+	</section>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+	"name": "@helaxis/plugin-web-access",
+	"version": "1.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "vite build",
+		"check": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@mozilla/readability": "^0.6.0",
+		"node-html-markdown": "^2.0.0",
+		"zod": "^4.6.5"
+	},
+	"devDependencies": {
+		"@tailwindcss/vite": "^4.1.12",
+		"@types/node": "^22.10.5",
+		"@types/react": "^19.1.1",
+		"@types/react-dom": "^19.1.1",
+		"@vetta-org/plugin-sdk": "workspace:*",
+		"@vetta-org/plugin-vite": "workspace:*",
+		"@vetta-org/theme-ui": "workspace:*",
+		"@vetta-org/ui": "workspace:*",
+		"react": "19.1.1",
+		"react-dom": "19.1.1",
+		"tailwindcss": "^4.1.12",
+		"typescript": "^5.9.2",
+		"vite": "^7.1.7"
+	}
+}

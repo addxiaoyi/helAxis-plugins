@@ -39,7 +39,7 @@ const manageSchema: PluginJsonSchema = {
 };
 
 const queryExamples: PluginAppActionExample<StorageQueryInput>[] = [
-	{ description: "扫描 Vetta 数据目录的占用", input: { operation: "scan" } },
+	{ description: "扫描 helAxis 数据目录的占用", input: { operation: "scan" } },
 ];
 const manageExamples: PluginAppActionExample<StorageManageInput>[] = [
 	{
@@ -53,8 +53,8 @@ export function registerStorageActions(ctx: PluginContext): void {
 	register<StorageQueryInput>({
 		id: "storage.query",
 		publicId: "storage.query",
-		title: "查询 Vetta 存储占用",
-		summary: "扫描 Vetta 数据目录的占用构成与可以清理的条目，只读。",
+		title: "查询 helAxis 存储占用",
+		summary: "扫描 helAxis 数据目录的占用构成与可以清理的条目，只读。",
 		description:
 			'对象参数；operation 为 "help" 或 "scan"。扫描通常几秒。candidates 中 blocked 有值的条目现在不能清理；disposal 为 trash 的条目只会移到废纸篓。',
 		keywords: ["存储", "磁盘", "空间", "占用", "清理", "缓存", "storage", "disk", "cleanup", "cache"],
@@ -88,7 +88,7 @@ export function registerStorageActions(ctx: PluginContext): void {
 	register<StorageManageInput>({
 		id: "storage.manage",
 		publicId: "storage.manage",
-		title: "清理 Vetta 存储",
+		title: "清理 helAxis 存储",
 		summary: "清理扫描列出的条目，由用户在应用里勾选确认后执行。",
 		description:
 			'对象参数；operation 为 "clean"。items[].id 必须来自一小时内的 storage.query scan；reason 写给用户看。用户可能只勾选一部分，以返回的 items 为准。',

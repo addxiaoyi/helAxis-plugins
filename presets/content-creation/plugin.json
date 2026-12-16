@@ -51,6 +51,5 @@
 			"*"
 		]
 	},
-	"description": "%plugin.description%",
-	"author": "Vetta"
+	"description": "%plugin.description%"
 }

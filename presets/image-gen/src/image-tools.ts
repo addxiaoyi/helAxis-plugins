@@ -107,15 +107,15 @@ function result(kind: "generated" | "edited", images: PluginImageRef[]): Record<
  *
  * 这些不是异常而是常规业务分支：额度用尽、档位不含图像生成、服务端未配置模型，
  * 抛错只会让模型反复重试。`retryable: false` 明确告诉它换一条路（改成文字描述、
- * 或提示用户去升级订阅），而不是再打一次必然失败的请求。
+ * 或提示用户检查服务商配置），而不是再打一次必然失败的请求。
  */
 function mediaFailure(error: PluginMediaError): Record<string, unknown> {
 	const message = ((): string => {
 		switch (error.code) {
 			case "quota-exhausted":
-				return "The user's Vetta subscription quota is used up, so no image can be produced right now. Tell the user their image quota is exhausted and when it resets, and do not retry.";
+				return "The image provider's quota is exhausted. Tell the user and include the reset time if known. Do not retry.";
 			case "not-entitled":
-				return "The user's current Vetta plan does not include image generation. Tell the user to upgrade their subscription, and do not retry.";
+				return "The current provider account does not have access to image generation. Ask the user to check the provider's access settings. Do not retry.";
 			case "provider-unavailable":
 			case "operation-unsupported":
 				return "No installed media provider can perform this image operation. Tell the user that image generation is unavailable, and do not retry.";

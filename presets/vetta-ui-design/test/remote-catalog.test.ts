@@ -22,7 +22,7 @@ function entry(overrides: Record<string, unknown> = {}): Record<string, unknown>
 }
 
 /** 资源地址是相对仓库根的，所以这里传仓库根而不是清单地址。 */
-const BASE = "https://cdn.example.com/gh/openvetta/vetta-design-templates@main/";
+const BASE = "https://cdn.example.com/gh/addxiaoyi/vetta-design-templates@main/";
 
 function catalog(templates: unknown[]): Record<string, unknown> {
 	return { schemaVersion: 1, name: "vetta-design-templates", templates };
@@ -174,7 +174,7 @@ describe("parseRemoteCatalog", () => {
 		const binary = resources.find((resource) => resource.path === "screenshots/home.webp");
 		expect(binary).toMatchObject({
 			encoding: "binary",
-			url: "https://cdn.example.com/gh/openvetta/vetta-design-templates@main/templates/linear/screenshots/home.webp",
+			url: "https://cdn.example.com/gh/addxiaoyi/vetta-design-templates@main/templates/linear/screenshots/home.webp",
 		});
 	});
 

@@ -1,0 +1,491 @@
+[
+	{
+		"slug": "feishu",
+		"name": "Feishu",
+		"description": "Use the official lark-cli and its built-in skills for Feishu documents, messages, calendars, Base, tasks and more.",
+		"category": "Productivity",
+		"categoryI18n": {
+			"zh": "效率",
+			"en": "Productivity"
+		},
+		"tags": [
+			"feishu",
+			"lark",
+			"documents",
+			"calendar",
+			"base",
+			"tasks"
+		],
+		"license": "MIT",
+		"minAppVersion": "0.5.59",
+		"configVersion": 1,
+		"detail": {
+			"i18n": {
+				"zh": {
+					"name": "飞书",
+					"description": "使用官方 lark-cli 及其内置 Skills 处理飞书文档、消息、日历、多维表格、任务等内容。",
+					"tags": [
+						"飞书",
+						"文档",
+						"日历",
+						"多维表格",
+						"任务"
+					]
+				}
+			}
+		}
+	},
+	{
+		"slug": "cli-proxy-api",
+		"name": "CLIProxyAPI",
+		"description": "Run a managed local gateway for Gemini CLI, Codex, Claude, Antigravity, Kimi and xAI accounts, then use its models in helAxis.",
+		"category": "Development",
+		"categoryI18n": {
+			"zh": "开发",
+			"en": "Development"
+		},
+		"tags": [
+			"models",
+			"oauth",
+			"gateway",
+			"gemini",
+			"codex",
+			"claude"
+		],
+		"license": "MIT",
+		"minAppVersion": "0.5.59",
+		"configVersion": 1,
+		"detail": {
+			"i18n": {
+				"zh": {
+					"name": "CLIProxyAPI",
+					"description": "运行受管的本地模型网关，连接 Gemini CLI、Codex、Claude、Antigravity、Kimi 与 xAI 账号，并在 helAxis 中使用动态发现的模型。",
+					"tags": [
+						"模型",
+						"OAuth",
+						"网关",
+						"Gemini",
+						"Codex",
+						"Claude"
+					]
+				}
+			}
+		}
+	},
+	{
+		"slug": "xiaohongshu",
+		"name": "Xiaohongshu Accounts",
+		"description": "Manage multiple Xiaohongshu accounts and run built-in MCP tasks concurrently through the account selected for each task.",
+		"category": "Social",
+		"categoryI18n": {
+			"zh": "社交",
+			"en": "Social"
+		},
+		"tags": [
+			"xiaohongshu",
+			"rednote",
+			"social",
+			"content",
+			"automation"
+		],
+		"license": "Apache-2.0",
+		"minAppVersion": "0.5.59",
+		"configVersion": 1,
+		"detail": {
+			"i18n": {
+				"zh": {
+					"name": "小红书账号",
+					"description": "在 helAxis 中管理多个小红书账号，Agent 可自动选择账号并同时执行内置 MCP 任务。"
+				}
+			}
+		}
+	},
+	{
+		"slug": "vetta-tihu",
+		"name": "Pelican Ride",
+		"description": "A bicycle-riding pelican mini game in the activity panel. Chat with the AI to change its speed, make it jump, ring the bell or switch between day, dusk, night and rain.",
+		"category": "Entertainment",
+		"categoryI18n": {
+			"zh": "娱乐",
+			"en": "Entertainment"
+		},
+		"tags": [
+			"game",
+			"pelican",
+			"animation",
+			"fun"
+		],
+		"license": "MIT",
+		"minAppVersion": "0.5.59",
+		"configVersion": 1,
+		"detail": {
+			"i18n": {
+				"zh": {
+					"name": "鹈鹕骑车",
+					"description": "活动面板里骑自行车的鹈鹕小游戏。和 AI 对话即可调速度、让它跳跃、按铃铛，或切换白天、黄昏、天黑与下雨场景。",
+					"tags": [
+						"游戏",
+						"鹈鹕",
+						"动画",
+						"趣味"
+					]
+				}
+			}
+		}
+	},
+	{
+		"slug": "build-apple-apps",
+		"name": "Build Apple Apps",
+		"description": "Bring a live iOS Simulator into the activity panel so the AI can build, install and launch your app while you watch and use it, with a built-in SwiftUI development guide.",
+		"category": "Development",
+		"categoryI18n": {
+			"zh": "开发",
+			"en": "Development"
+		},
+		"tags": [
+			"ios",
+			"swiftui",
+			"xcode",
+			"simulator",
+			"apple"
+		],
+		"license": "MIT",
+		"minAppVersion": "0.5.60",
+		"configVersion": 1,
+		"detail": {
+			"i18n": {
+				"zh": {
+					"name": "构建 Apple App",
+					"description": "把实时的 iOS 模拟器放进活动面板，AI 构建、安装、启动你的 App，你可以实时查看和操作，内置 SwiftUI 开发指南。",
+					"tags": [
+						"iOS",
+						"SwiftUI",
+						"Xcode",
+						"模拟器",
+						"Apple"
+					]
+				}
+			}
+		}
+	},
+	{
+		"slug": "gh-workbench",
+		"name": "GitHub Workbench",
+		"description": "See every PR and issue waiting on you across your GitHub repos, then hand one to the AI with full context in one click: review, fix CI, triage or draft a reply.",
+		"category": "Development",
+		"categoryI18n": {
+			"zh": "开发",
+			"en": "Development"
+		},
+		"tags": [
+			"github",
+			"pull request",
+			"code review",
+			"issues",
+			"ci",
+			"triage"
+		],
+		"license": "MIT",
+		"minAppVersion": "0.6.32",
+		"configVersion": 1,
+		"detail": {
+			"i18n": {
+				"zh": {
+					"name": "GitHub 工作台",
+					"description": "一页看清所有仓库里等你处理的 PR 和 Issue，一键带着完整上下文交给 AI：审查、修 CI、分诊或起草回复。",
+					"tags": [
+						"GitHub",
+						"PR",
+						"代码审查",
+						"Issue",
+						"CI",
+						"分诊"
+					]
+				}
+			}
+		}
+	},
+	{
+		"slug": "ego",
+		"name": "helAxis Ego",
+		"description": "Let the agent use the ego browser — your own logged-in sites included — and make it the default for browser work and web app testing.",
+		"category": "Browser",
+		"categoryI18n": {
+			"zh": "浏览器",
+			"en": "Browser"
+		},
+		"tags": [
+			"browser",
+			"automation",
+			"testing",
+			"qa",
+			"ego"
+		],
+		"license": "MIT",
+		"minAppVersion": "0.5.60",
+		"configVersion": 1,
+		"detail": {
+			"i18n": {
+				"zh": {
+					"name": "helAxis Ego",
+					"description": "让智能体使用 ego 浏览器（包括你已登录的网站），并让它成为浏览器操作与 Web 应用测试的默认选择。",
+					"tags": [
+						"浏览器",
+						"自动化",
+						"测试",
+						"QA",
+						"ego"
+					]
+				}
+			}
+		}
+	},
+	{
+		"slug": "web-access",
+		"name": "Web Access",
+		"description": "Search the web and read pages or PDFs inside a conversation — free by default, or with your own search and reader keys.",
+		"category": "Research",
+		"categoryI18n": {
+			"zh": "研究",
+			"en": "Research"
+		},
+		"tags": [
+			"web-search",
+			"search",
+			"fetch",
+			"research",
+			"exa",
+			"brave",
+			"tavily",
+			"deepseek",
+			"searxng"
+		],
+		"license": "MIT",
+		"minAppVersion": "0.6.13",
+		"configVersion": 1,
+		"detail": {
+			"i18n": {
+				"zh": {
+					"name": "网页访问",
+					"description": "在对话里搜索网页、读取页面与 PDF——默认免密钥可用，也可以填自己的搜索与阅读服务密钥。",
+					"tags": [
+						"网页搜索",
+						"搜索",
+						"抓取",
+						"研究",
+						"Exa",
+						"Brave",
+						"Tavily",
+						"DeepSeek",
+						"SearXNG"
+					]
+				}
+			}
+		}
+	},
+	{
+		"slug": "vetta-memory",
+		"name": "Memory",
+		"description": "Long-term memory for the AI: preferences, facts and decisions that persist across conversations, plus a daily log and a follow-up checklist, all managed on one page.",
+		"category": "Productivity",
+		"categoryI18n": {
+			"zh": "效率",
+			"en": "Productivity"
+		},
+		"tags": [
+			"memory",
+			"long-term memory",
+			"context",
+			"notes",
+			"todo"
+		],
+		"license": "MIT",
+		"minAppVersion": "0.5.59",
+		"configVersion": 1,
+		"detail": {
+			"i18n": {
+				"zh": {
+					"name": "记忆",
+					"description": "让 AI 拥有跨对话的长期记忆：偏好、事实与决定会被记住，另有每日日志与待办清单，统一在一个页面管理。",
+					"tags": [
+						"记忆",
+						"长期记忆",
+						"上下文",
+						"笔记",
+						"待办"
+					]
+				}
+			}
+		}
+	},
+	{
+		"slug": "vetta-generative-ui",
+		"name": "helAxis Generative UI",
+		"description": "Lets the AI answer with interactive views: forms, quick replies, KPI cards, tables, Chart.js charts and layouts that match the app, plus custom HTML in a secure sandbox.",
+		"category": "Productivity",
+		"categoryI18n": {
+			"zh": "效率",
+			"en": "Productivity"
+		},
+		"tags": [
+			"generative ui",
+			"forms",
+			"charts",
+			"dashboard",
+			"html"
+		],
+		"license": "MIT",
+		"minAppVersion": "0.5.59",
+		"configVersion": 1,
+		"detail": {
+			"i18n": {
+				"zh": {
+					"name": "helAxis生成式UI",
+					"description": "让 AI 用可交互的界面回答：表单、快捷回复、指标卡、表格、Chart.js 图表与布局，风格与应用一致；也能在安全沙箱中运行自定义 HTML。",
+					"tags": [
+						"生成式UI",
+						"表单",
+						"图表",
+						"看板",
+						"HTML"
+					]
+				}
+			}
+		}
+	},
+	{
+		"slug": "generation-speed",
+		"name": "helAxis Reply HUD",
+		"description": "A heads-up line under the latest reply: live generation speed (tok/s) and the sources used this turn, with first-token latency, a speed trend, token usage and a copyable source list one click away.",
+		"category": "Productivity",
+		"categoryI18n": {
+			"zh": "效率",
+			"en": "Productivity"
+		},
+		"tags": [
+			"hud",
+			"speed",
+			"tokens per second",
+			"sources",
+			"citations",
+			"latency",
+			"usage"
+		],
+		"license": "MIT",
+		"minAppVersion": "0.6.32",
+		"configVersion": 1,
+		"detail": {
+			"i18n": {
+				"zh": {
+					"name": "helAxis 回复增强 HUD",
+					"description": "最新一轮回复下方的信息条：实时生成速度（tok/s）与本轮来源，点开可看首字延迟、速度走势、token 用量和可复制的来源清单。",
+					"tags": [
+						"HUD",
+						"生成速度",
+						"来源",
+						"引用",
+						"首字延迟",
+						"用量"
+					]
+				}
+			}
+		}
+	},
+	{
+		"slug": "chart-renderer",
+		"name": "Chart Renderer",
+		"description": "Let the AI turn your data into bar, line, pie and other charts right in the conversation, with up to four charts side by side and PNG export.",
+		"category": "Productivity",
+		"categoryI18n": {
+			"zh": "效率",
+			"en": "Productivity"
+		},
+		"tags": [
+			"chart",
+			"visualization",
+			"chart.js",
+			"data"
+		],
+		"license": "MIT",
+		"minAppVersion": "0.6.43",
+		"configVersion": 1,
+		"detail": {
+			"i18n": {
+				"zh": {
+					"name": "图表渲染",
+					"description": "让 AI 把你的数据画成柱状图、折线图、饼图等图表，直接显示在对话里，可并排最多四张并导出 PNG。",
+					"tags": [
+						"图表",
+						"可视化",
+						"数据",
+						"Chart.js"
+					]
+				}
+			}
+		}
+	},
+	{
+		"slug": "side-chat",
+		"name": "Side Chat",
+		"description": "Ask quick questions about the current conversation in a side panel while the agent keeps working — no interruptions, no tools, your own models.",
+		"category": "Productivity",
+		"categoryI18n": {
+			"zh": "效率",
+			"en": "Productivity"
+		},
+		"tags": [
+			"side chat",
+			"btw",
+			"questions",
+			"context",
+			"conversation"
+		],
+		"license": "MIT",
+		"minAppVersion": "0.6.46",
+		"configVersion": 1,
+		"detail": {
+			"i18n": {
+				"zh": {
+					"name": "侧聊",
+					"description": "在侧边面板里就当前对话快速提问，Agent 照常工作——不打断、不调用工具、用你自己的模型。",
+					"tags": [
+						"侧聊",
+						"旁路提问",
+						"问答",
+						"上下文",
+						"对话"
+					]
+				}
+			}
+		}
+	},
+	{
+		"slug": "shimo-reader",
+		"name": "Shimo Reader",
+		"description": "Open copied PDF, Markdown and TXT materials in an immersive bilingual reader with embedded Shimo reading Skills for selection questions, poetry analysis and durable notes.",
+		"category": "Education",
+		"categoryI18n": {
+			"zh": "学习",
+			"en": "Education"
+		},
+		"tags": [
+			"reading",
+			"reader",
+			"pdf",
+			"markdown",
+			"txt",
+			"pinyin",
+			"notes"
+		],
+		"license": "MIT",
+		"configVersion": 1,
+		"detail": {
+			"i18n": {
+				"zh": {
+					"name": "拾墨阅读器",
+					"description": "复制资料后沉浸式阅读 PDF、Markdown 和 TXT，划选即可提问、记录和查看拼音。"
+				}
+			}
+		}
+	}
+]

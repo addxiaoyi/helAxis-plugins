@@ -1,0 +1,16 @@
+{
+	"schemaVersion": 1,
+	"type": "plugin",
+	"slug": "vetta-tihu",
+	"version": "0.3.0",
+	"icon": "solar:bicycling-bold",
+	"detail": {
+		"format": "blocks",
+		"path": "detail.json",
+		"i18n": {
+			"zh": {
+				"path": "detail.zh.json"
+			}
+		}
+	}
+}

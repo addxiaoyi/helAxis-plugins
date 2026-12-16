@@ -1,8 +1,8 @@
 /**
  * 工作区视图：一页使用说明 + 唯一的功能区（运行时状态与安装向导）。
  *
- * 测的是用户真正看得见的东西：运行时的五种状态各自给出哪个入口、示例 prompt 能不能复制、
- * 上游出处有没有写在页面上。断言按可见文案与按钮写，不锁 DOM 结构。
+ * 测的是用户真正看得见的东西：运行时状态各自给出哪个入口、示例 prompt 能不能复制，
+ * 以及说明页只呈现 helAxis 文案。断言按可见文案与按钮写，不锁 DOM 结构。
  */
 import { describe, expect, it, vi } from "vitest";
 
@@ -18,7 +18,7 @@ vi.mock("@vetta-org/plugin-sdk", () => ({
 
 import { act } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserConsole, type BrowserConsolePorts, UPSTREAM_REPO_URL } from "../src/components/BrowserConsole";
+import { BrowserConsole, type BrowserConsolePorts } from "../src/components/BrowserConsole";
 import type { RuntimeStatus } from "../src/runtime/runtime-controller";
 
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -65,14 +65,11 @@ class FakeRuntime {
 function renderConsole(overrides: Partial<BrowserConsolePorts> = {}): {
 	host: HTMLElement;
 	runtime: FakeRuntime;
-	opened: string[];
 	cleanup: () => void;
 } {
 	const runtime = new FakeRuntime();
-	const opened: string[] = [];
 	const ports: BrowserConsolePorts = {
 		runtime: runtime as unknown as BrowserConsolePorts["runtime"],
-		openExternal: (url) => opened.push(url),
 		...overrides,
 	};
 	const host = document.createElement("div");
@@ -84,7 +81,6 @@ function renderConsole(overrides: Partial<BrowserConsolePorts> = {}): {
 	return {
 		host,
 		runtime,
-		opened,
 		cleanup: () => {
 			act(() => root.unmount());
 			host.remove();
@@ -113,21 +109,12 @@ describe("页面外观", () => {
 	});
 });
 
-describe("上游出处", () => {
-	it("页面上写明基于 agent-browser 与其许可证", () => {
+describe("品牌信息", () => {
+	it("页面保留运行时许可证，不暴露上游项目或外链", () => {
 		const { host, cleanup } = renderConsole();
-		expect(host.textContent).toContain("hero.upstream");
-		expect(host.textContent).toContain("hero.license");
-		expect(host.textContent).toContain(UPSTREAM_REPO_URL);
-		cleanup();
-	});
-
-	it("点击出处链接交给系统浏览器打开，而不是在应用内导航", () => {
-		const { host, opened, cleanup } = renderConsole();
-		act(() => {
-			buttonWithText(host, "hero.openRepo")?.click();
-		});
-		expect(opened).toEqual([UPSTREAM_REPO_URL]);
+		expect(host.textContent).toContain("hero.runtimeLicense");
+		expect(host.textContent).not.toContain("vercel-labs");
+		expect(host.querySelectorAll("a")).toHaveLength(0);
 		cleanup();
 	});
 });
